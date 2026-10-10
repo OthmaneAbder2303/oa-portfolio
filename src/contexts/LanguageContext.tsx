@@ -100,6 +100,19 @@ const translations = {
     'experience.dofic.achievement2': 'Built cross-platform mobile features with React Native',
     'experience.dofic.achievement3': 'Managed tasks and workflows using Jira and GitLab',
     'experience.dofic.achievement4': 'Applied prompt engineering techniques to design and optimize AI-driven features',
+
+
+    'experience.superprof.title': 'Computer Science & Mathematics Tutor',
+    'experience.superprof.company': 'Superprof',
+    'experience.superprof.location': 'France · Remote',
+    'experience.superprof.period': 'Sep 2025 – Present',
+    'experience.superprof.type': 'Freelance',
+    'experience.superprof.description': 'Provide personalized one-on-one tutoring in computer science, Python programming, and advanced mathematics, helping students strengthen their problem-solving and analytical skills.',
+    'experience.superprof.achievement1': 'Deliver personalized tutoring in computer science, Python, and university-level mathematics',
+    'experience.superprof.achievement2': 'Explain programming concepts, variable scope, list mutations, loops, and sorting algorithms through practical examples',
+    'experience.superprof.achievement3': 'Teach statistical theory, linear algebra, and matrix-based recurrence relations through structured problem-solving sessions',
+    'experience.superprof.achievement4': 'Develop customized exercises and quizzes to strengthen debugging habits, coding practices, and academic confidence',
+
         
     // Extracurricular Activities - JLM
     'experience.jlm.title': 'Head of the Social Action Cell',
@@ -387,6 +400,19 @@ const translations = {
     'experience.dofic.achievement2': 'Création de fonctionnalités mobiles multiplateformes avec React Native',
     'experience.dofic.achievement3': 'Gestion des tâches et des workflows avec Jira et GitLab',
     'experience.dofic.achievement4': 'Application de techniques de prompt engineering pour concevoir et optimiser des fonctionnalités basées sur l\'IA',
+
+
+    'experience.superprof.title': 'Tuteur en Informatique et Mathématiques',
+    'experience.superprof.company': 'Superprof',
+    'experience.superprof.location': 'France · À distance',
+    'experience.superprof.period': 'Sept. 2025 – Aujourd’hui',
+    'experience.superprof.type': 'Freelance',
+    'experience.superprof.description': 'Accompagnement personnalisé en informatique, programmation Python et mathématiques avancées afin de renforcer les capacités de raisonnement et de résolution de problèmes des étudiants.',
+    'experience.superprof.achievement1': 'Cours particuliers en informatique, Python et mathématiques de niveau universitaire',
+    'experience.superprof.achievement2': 'Explication des boucles, de la portée des variables, des mutations de listes et des algorithmes de tri à travers des exemples pratiques',
+    'experience.superprof.achievement3': 'Accompagnement en statistiques, algèbre linéaire et relations de récurrence matricielles',
+    'experience.superprof.achievement4': 'Création d’exercices et de quiz personnalisés pour améliorer le débogage, les pratiques de programmation et la confiance académique',
+
         
     // Extracurricular Activities - JLM
     'experience.jlm.title': 'Responsable de la Cellule Action Sociale',
@@ -674,6 +700,19 @@ const translations = {
     'experience.dofic.achievement2': 'بناء ميزات متعددة المنصات للهاتف باستخدام React Native',
     'experience.dofic.achievement3': 'إدارة المهام وسير العمل باستخدام Jira و GitLab',
     'experience.dofic.achievement4': 'تطبيق تقنيات هندسة الأوامر لتصميم وتحسين ميزات مدعومة بالذكاء الاصطناعي',
+
+
+    'experience.superprof.title': 'مدرّس علوم الحاسوب والرياضيات',
+    'experience.superprof.company': 'Superprof',
+    'experience.superprof.location': 'فرنسا · عن بُعد',
+    'experience.superprof.period': 'سبتمبر 2025 – حتى الآن',
+    'experience.superprof.type': 'عمل حر',
+    'experience.superprof.description': 'تقديم دروس فردية مخصصة في علوم الحاسوب وبرمجة Python والرياضيات المتقدمة، مع مساعدة الطلاب على تطوير مهارات التحليل وحل المشكلات.',
+    'experience.superprof.achievement1': 'تقديم دروس في علوم الحاسوب وPython والرياضيات الجامعية',
+    'experience.superprof.achievement2': 'شرح الحلقات البرمجية ونطاق المتغيرات وتعديلات القوائم وخوارزميات الترتيب بأمثلة عملية',
+    'experience.superprof.achievement3': 'شرح الإحصاء والجبر الخطي والعلاقات التكرارية المعتمدة على المصفوفات',
+    'experience.superprof.achievement4': 'إعداد تمارين واختبارات مخصصة لتحسين تصحيح الأخطاء وممارسات البرمجة والثقة الأكاديمية',
+
         
     // Extracurricular Activities - JLM
     'experience.jlm.title': 'مسؤول خلية العمل الاجتماعي',

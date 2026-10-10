@@ -12,6 +12,7 @@ import doficLogo from '@/assets/logos/companies/dofic_logo.png'
 import jlmLogo from '@/assets/logos/organizations/jlm.jpg'
 import enactusLogo from '@/assets/logos/organizations/enactus.png'
 import brainxLogo from '@/assets/logos/organizations/brainx.png'
+import superprofLogo from '@/assets/logos/companies/superprof.png'
 
 // Import additional activity images
 import brainxFormation1 from '@/assets/activities/brainx/formation_1.jpeg'
@@ -29,6 +30,39 @@ const Experience = () => {
   const { t } = useLanguage()
 
   const experiences = [
+    {
+      id: 4,
+      title: t('experience.superprof.title'),
+      company: t('experience.superprof.company'),
+      location: t('experience.superprof.location'),
+      period: t('experience.superprof.period'),
+      type: t('experience.superprof.type'),
+      description: t('experience.superprof.description'),
+      logo: superprofLogo,
+      brandColors: {
+        primary: '#FF4B4B',
+        background:
+          'linear-gradient(135deg, rgba(255, 75, 75, 0.06) 0%, rgba(255, 75, 75, 0.02) 100%)',
+        accent: 'rgba(255, 75, 75, 0.12)',
+        border: 'rgba(255, 75, 75, 0.3)'
+      },
+      achievements: [
+        t('experience.superprof.achievement1'),
+        t('experience.superprof.achievement2'),
+        t('experience.superprof.achievement3'),
+        t('experience.superprof.achievement4')
+      ],
+      skills: [
+        'Tutoring',
+        'Teaching',
+        'Python',
+        'Mathematics',
+        'Data Structures',
+        'Algorithm Analysis',
+      ],
+      images: []
+    },
+
     {
       id: 3,
       title: t('experience.dofic.title'),
@@ -50,7 +84,7 @@ const Experience = () => {
         t('experience.dofic.achievement3'),
         t('experience.dofic.achievement4')
       ],
-      skills: ['Docker', 'Project Management', 'React Native', 'Jira', 'Gitlab', 'Prompt Engineering'],
+      skills: ['Jira', 'Gitlab', 'Docker', 'React Native', 'Project Management', 'Prompt Engineering'],
       images: []
     },
     {
@@ -249,6 +283,21 @@ const Experience = () => {
                       </div>
                     </div>
                   </div>
+
+                  {/* Superprof rating and profile link */}
+                  {exp.id === 4 && (
+                    <div className="mb-3 relative z-10">
+                      <a
+                        href="https://www.superprof.fr/passionne-lingenierie-informatique-lintelligence-artificielle-jenseigne-mathematiques-lalgorithmique.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center text-sm font-medium underline underline-offset-4 hover:opacity-80"
+                        style={{ color: exp.brandColors.primary }}
+                      >
+                        View Superprof profile
+                      </a>
+                    </div>
+                  )}
 
                   {/* Details */}
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3 text-xs text-muted-foreground relative z-10">
