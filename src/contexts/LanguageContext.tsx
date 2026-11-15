@@ -24,9 +24,9 @@ const translations = {
     // Hero
     'hero.greeting': 'Hi, I\'m',
     'hero.name': 'Othmane Abderrazik',
-    'hero.title': 'Computer Science Student',
-    'hero.description': 'Computer Science student stoked about building full-stack apps & digging into AI & NLP. Always hyped to explore the latest tech buzz!',
-    'hero.specialization': 'Data Science & AI Specialist',
+    'hero.title': 'Data Scientist',
+    'hero.description': 'Data Scientist at The Adecco Group, building cloud data solutions and impactful BI experiences with a strong focus on Data Science, AI, and Full-Stack engineering.',
+    'hero.specialization': 'Data Science, AI & Full-Stack Engineer',
     'hero.cta.projects': 'View Projects',
     'hero.contact': 'Get In Touch',
     'hero.viewWork': 'See My Work',
@@ -34,7 +34,7 @@ const translations = {
 
     // About
     'about.title': 'About Me',
-    'about.description': 'Passionate computer engineering student with expertise in AI, machine learning, and full-stack development.',
+    'about.description': 'Data Scientist at The Adecco Group, focused on Data Science, AI, cloud data platforms, and Full-Stack development.',
 
     // Education
     'education.title': 'Education',
@@ -100,6 +100,15 @@ const translations = {
     'experience.dofic.achievement2': 'Built cross-platform mobile features with React Native',
     'experience.dofic.achievement3': 'Managed tasks and workflows using Jira and GitLab',
     'experience.dofic.achievement4': 'Applied prompt engineering techniques to design and optimize AI-driven features',
+
+    'experience.adecco.title': 'Data Scientist - SDM Back Office BI',
+    'experience.adecco.company': 'The Adecco Group',
+    'experience.adecco.location': 'Lyon, France',
+    'experience.adecco.period': 'September 2026 – Present',
+    'experience.adecco.type': 'Work-Study Program',
+    'experience.adecco.description': 'Designing and maintaining cloud data workflows for SDM Back Office BI, combining Data Science, BI, and modern data-platform practices.',
+    'experience.adecco.achievement1': 'Designing and maintaining data workflows with Microsoft Azure, Azure Databricks (Apache Spark, SQL, and automated jobs), and Microsoft Fabric.',
+    'experience.adecco.achievement2': 'Conducting Exploratory Data Analysis (EDA) and building impactful data visualizations to support BI and business operations.',
 
 
     'experience.superprof.title': 'Computer Science & Mathematics Tutor',
@@ -242,11 +251,11 @@ const translations = {
     'contact.leetcode': 'LeetCode',
     'contact.hackerrank': 'HackerRank',
 
-    'hero.role.student': 'Computer Science Student',
-    'hero.role.developer': 'Full-Stack Developer',
-    'hero.role.enthusiast': 'AI & NLP Enthusiast',
-    'hero.role.solver': 'Problem Solver',
-    'about.detail': 'Passionate computer science student driven by a strong interest in Artificial Intelligence, Data Science, and Full-Stack Development. I also enjoy exploring Natural Language Processing, and sharpening my abilities in Problem Solving and Algorithmics. My goal is to design impactful, innovative solutions that connect cutting-edge research with real-world applications.',
+    'hero.role.student': 'Data Scientist',
+    'hero.role.developer': 'Data Science & AI Specialist',
+    'hero.role.enthusiast': 'Full-Stack Engineer',
+    'hero.role.solver': 'Cloud Data & BI Practitioner',
+    'about.detail': 'Based in Lyon, I work as a Data Scientist at The Adecco Group, designing cloud data workflows and actionable BI solutions. My background combines Data Science and AI with Full-Stack development, allowing me to take ideas from data exploration to reliable, user-focused applications.',
     'about.stat.projects': 'Projects',
     'about.stat.awards': 'Awards',
     'about.stat.certifications': 'Certifications',
@@ -256,7 +265,7 @@ const translations = {
     'about.highlight.fullstack.description': 'Building end-to-end applications with modern technologies',
     'about.highlight.problem.title': 'Problem Solving',
     'about.highlight.problem.description': 'Tackling complex challenges with innovative approaches',
-    'about.available': 'Available for exciting opportunities',
+    'about.available': 'Currently Data Scientist at The Adecco Group',
     'education.subtitle': 'My educational journey in computer engineering and software development',
     'projects.subtitle': 'Innovative solutions spanning AI, web development, and embedded systems',
     'projects.loading': 'Loading preview…',
@@ -324,9 +333,9 @@ const translations = {
     // Hero
     'hero.greeting': 'Bonjour, je suis',
     'hero.name': 'Othmane Abderrazik',
-    'hero.title': 'Étudiant en Génie Informatique',
-    'hero.description': 'Étudiant en génie informatique passionné par le développement d\'applications complètes et l\'exploration de l\'IA et du traitement du langage naturel. Toujours enthousiaste à l\'idée de découvrir les dernières innovations technologiques !',
-    'hero.specialization': 'Spécialiste en Science des Données et IA',
+    'hero.title': 'Data Scientist',
+    'hero.description': 'Data Scientist chez The Adecco Group, je construis des solutions de données cloud et des expériences BI impactantes, avec une forte orientation Data Science, IA et ingénierie Full-Stack.',
+    'hero.specialization': 'Data Science, IA et ingénierie Full-Stack',
     'hero.cta.projects': 'Voir mes projets',
     'hero.contact': 'Me contacter',
     'hero.viewWork': 'Découvrir mon travail',
@@ -334,7 +343,7 @@ const translations = {
 
     // About
     'about.title': 'À propos de moi',
-    'about.description': 'Étudiant passionné en génie informatique avec une expertise en intelligence artificielle, apprentissage automatique et développement full-stack.',
+    'about.description': 'Data Scientist chez The Adecco Group, spécialisé en Data Science, IA, plateformes de données cloud et développement Full-Stack.',
 
     // Education
     'education.title': 'Formation académique',
@@ -400,6 +409,14 @@ const translations = {
     'experience.dofic.achievement2': 'Création de fonctionnalités mobiles multiplateformes avec React Native',
     'experience.dofic.achievement3': 'Gestion des tâches et des workflows avec Jira et GitLab',
     'experience.dofic.achievement4': 'Application de techniques de prompt engineering pour concevoir et optimiser des fonctionnalités basées sur l\'IA',
+    'experience.adecco.title': 'Data Scientist — SDM Back Office BI',
+    'experience.adecco.company': 'The Adecco Group',
+    'experience.adecco.location': 'Lyon, France',
+    'experience.adecco.period': 'Septembre 2026 – Aujourd’hui',
+    'experience.adecco.type': 'Alternance',
+    'experience.adecco.description': 'Conception et maintenance de workflows de données cloud pour SDM Back Office BI, à l’intersection de la Data Science, de la BI et des plateformes de données modernes.',
+    'experience.adecco.achievement1': 'Conception et maintenance de workflows de données avec Microsoft Azure, Azure Databricks (Apache Spark, SQL et jobs automatisés) et Microsoft Fabric.',
+    'experience.adecco.achievement2': 'Réalisation d’Exploratory Data Analysis (EDA) et création de visualisations de données à fort impact pour soutenir les opérations BI et métier.',
 
 
     'experience.superprof.title': 'Tuteur en Informatique et Mathématiques',
@@ -542,11 +559,11 @@ const translations = {
     'contact.leetcode': 'LeetCode',
     'contact.hackerrank': 'HackerRank',
 
-    'hero.role.student': 'Étudiant en informatique',
-    'hero.role.developer': 'Développeur Full-Stack',
-    'hero.role.enthusiast': 'Passionné par l’IA et le NLP',
-    'hero.role.solver': 'Résolveur de problèmes',
-    'about.detail': 'Étudiant passionné en informatique, animé par un fort intérêt pour l’Intelligence Artificielle, la Data Science et le développement Full-Stack. J’aime également explorer le Natural Language Processing et renforcer mes compétences en résolution de problèmes et en algorithmique. Mon objectif est de concevoir des solutions innovantes et impactantes reliant la recherche de pointe aux applications concrètes.',
+    'hero.role.student': 'Data Scientist chez The Adecco Group',
+    'hero.role.developer': 'Spécialiste Data Science et IA',
+    'hero.role.enthusiast': 'Ingénieur Full-Stack',
+    'hero.role.solver': 'Praticien Cloud Data et BI',
+    'about.detail': 'Basé à Lyon, je travaille comme Data Scientist chez The Adecco Group, où je conçois des workflows de données cloud et des solutions BI actionnables. Mon parcours combine la Data Science et l’IA avec le développement Full-Stack, ce qui me permet de transformer l’exploration des données en applications fiables et centrées sur les utilisateurs.',
     'about.stat.projects': 'Projets',
     'about.stat.awards': 'Distinctions',
     'about.stat.certifications': 'Certifications',
@@ -556,7 +573,7 @@ const translations = {
     'about.highlight.fullstack.description': 'Créer des applications complètes avec des technologies modernes',
     'about.highlight.problem.title': 'Résolution de problèmes',
     'about.highlight.problem.description': 'Relever des défis complexes grâce à des approches innovantes',
-    'about.available': 'Disponible pour de nouvelles opportunités',
+    'about.available': 'Actuellement Data Scientist chez The Adecco Group',
     'education.subtitle': 'Mon parcours en ingénierie informatique et développement logiciel',
     'projects.subtitle': 'Des solutions innovantes en IA, développement web et systèmes embarqués',
     'projects.loading': 'Chargement de l’aperçu…',
@@ -624,9 +641,9 @@ const translations = {
     // Hero
     'hero.greeting': 'مرحباً، أنا',
     'hero.name': 'عثمان عبد الرازق',
-    'hero.title': 'طالب هندسة المعلوميات',
-    'hero.description': 'طالب في هندسة المعلوميات شغوف ببناء التطبيقات المتكاملة واستكشاف الذكاء الاصطناعي ومعالجة اللغات الطبيعية. متحمس دائماً لاكتشاف أحدث الابتكارات التقنية!',
-    'hero.specialization': 'متخصص في علوم البيانات والذكاء الاصطناعي',
+    'hero.title': 'Data Scientist',
+    'hero.description': 'أعمل Data Scientist في The Adecco Group، وأبني حلول بيانات سحابية وتجارب BI مؤثرة مع تركيز قوي على علوم البيانات والذكاء الاصطناعي وهندسة Full-Stack.',
+    'hero.specialization': 'علوم البيانات والذكاء الاصطناعي وهندسة Full-Stack',
     'hero.cta.projects': 'استعرض مشاريعي',
     'hero.contact': 'تواصل معي',
     'hero.viewWork': 'اكتشف أعمالي',
@@ -634,7 +651,7 @@ const translations = {
 
     // About
     'about.title': 'نبذة عني',
-    'about.description': 'طالب شغوف في هندسة المعلوميات متخصص في الذكاء الاصطناعي والتعلم الآلي والتطوير الشامل.',
+    'about.description': 'Data Scientist في The Adecco Group، متخصص في علوم البيانات والذكاء الاصطناعي ومنصات البيانات السحابية وتطوير Full-Stack.',
 
     // Education
     'education.title': 'المسار الأكاديمي',
@@ -700,6 +717,14 @@ const translations = {
     'experience.dofic.achievement2': 'بناء ميزات متعددة المنصات للهاتف باستخدام React Native',
     'experience.dofic.achievement3': 'إدارة المهام وسير العمل باستخدام Jira و GitLab',
     'experience.dofic.achievement4': 'تطبيق تقنيات هندسة الأوامر لتصميم وتحسين ميزات مدعومة بالذكاء الاصطناعي',
+    'experience.adecco.title': 'Data Scientist — SDM Back Office BI',
+    'experience.adecco.company': 'The Adecco Group',
+    'experience.adecco.location': 'ليون، فرنسا',
+    'experience.adecco.period': 'سبتمبر 2026 – حتى الآن',
+    'experience.adecco.type': 'برنامج التناوب',
+    'experience.adecco.description': 'تصميم وصيانة مسارات عمل البيانات السحابية لفريق SDM Back Office BI، مع الجمع بين علوم البيانات وBI وممارسات منصات البيانات الحديثة.',
+    'experience.adecco.achievement1': 'تصميم وصيانة مسارات عمل البيانات باستخدام Microsoft Azure وAzure Databricks ‏(Apache Spark وSQL والمهام المؤتمتة) وMicrosoft Fabric.',
+    'experience.adecco.achievement2': 'إجراء Exploratory Data Analysis ‏(EDA) وبناء تصورات بيانات مؤثرة لدعم عمليات BI والأعمال.',
 
 
     'experience.superprof.title': 'مدرّس علوم الحاسوب والرياضيات',
@@ -842,11 +867,11 @@ const translations = {
     'contact.leetcode': 'ليت كود',
     'contact.hackerrank': 'هاكر رانك',
 
-    'hero.role.student': 'طالب علوم الحاسوب',
-    'hero.role.developer': 'مطور Full-Stack',
-    'hero.role.enthusiast': 'مهتم بالذكاء الاصطناعي وNLP',
-    'hero.role.solver': 'محلل للمشكلات',
-    'about.detail': 'طالب شغوف بعلوم الحاسوب، مدفوع باهتمام قوي بالذكاء الاصطناعي وعلوم البيانات وتطوير Full-Stack. كما أستمتع باستكشاف Natural Language Processing وصقل قدراتي في حل المشكلات والخوارزميات. هدفي هو تصميم حلول مبتكرة وذات أثر تربط الأبحاث المتقدمة بالتطبيقات العملية.',
+    'hero.role.student': 'Data Scientist في The Adecco Group',
+    'hero.role.developer': 'متخصص في علوم البيانات والذكاء الاصطناعي',
+    'hero.role.enthusiast': 'مهندس Full-Stack',
+    'hero.role.solver': 'ممارس Cloud Data وBI',
+    'about.detail': 'أعمل من ليون كـ Data Scientist في The Adecco Group، حيث أصمم مسارات عمل البيانات السحابية وحلول BI قابلة للتنفيذ. تجمع خلفيتي بين علوم البيانات والذكاء الاصطناعي وتطوير Full-Stack، ما يسمح لي بتحويل استكشاف البيانات إلى تطبيقات موثوقة ومركزة على المستخدم.',
     'about.stat.projects': 'المشاريع',
     'about.stat.awards': 'الجوائز',
     'about.stat.certifications': 'الشهادات',
@@ -856,7 +881,7 @@ const translations = {
     'about.highlight.fullstack.description': 'بناء تطبيقات متكاملة بتقنيات حديثة',
     'about.highlight.problem.title': 'حل المشكلات',
     'about.highlight.problem.description': 'مواجهة التحديات المعقدة بأساليب مبتكرة',
-    'about.available': 'متاح لفرص مميزة',
+    'about.available': 'أعمل حالياً Data Scientist في The Adecco Group',
     'education.subtitle': 'مسيرتي التعليمية في هندسة الحاسوب وتطوير البرمجيات',
     'projects.subtitle': 'حلول مبتكرة في الذكاء الاصطناعي وتطوير الويب والأنظمة المضمنة',
     'projects.loading': 'جارٍ تحميل المعاينة…',

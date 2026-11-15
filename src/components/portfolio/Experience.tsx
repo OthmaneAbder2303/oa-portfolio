@@ -13,6 +13,7 @@ import jlmLogo from '@/assets/logos/organizations/jlm.jpg'
 import enactusLogo from '@/assets/logos/organizations/enactus.png'
 import brainxLogo from '@/assets/logos/organizations/brainx.png'
 import superprofLogo from '@/assets/logos/companies/superprof.png'
+import tagLogo from '@/assets/logos/companies/TAG_logo.png'
 
 // Import additional activity images
 import brainxFormation1 from '@/assets/activities/brainx/formation_1.jpeg'
@@ -30,6 +31,28 @@ const Experience = () => {
   const { t } = useLanguage()
 
   const experiences = [
+    {
+      id: 5,
+      title: t('experience.adecco.title'),
+      company: t('experience.adecco.company'),
+      location: t('experience.adecco.location'),
+      period: t('experience.adecco.period'),
+      type: t('experience.adecco.type'),
+      description: t('experience.adecco.description'),
+      logo: tagLogo,
+      brandColors: {
+        primary: '#178551',
+        background: 'linear-gradient(135deg, rgba(23, 133, 81, 0.08) 0%, rgba(23, 133, 81, 0.02) 100%)',
+        accent: 'rgba(23, 133, 81, 0.12)',
+        border: 'rgba(23, 133, 81, 0.28)'
+      },
+      achievements: [
+        t('experience.adecco.achievement1'),
+        t('experience.adecco.achievement2')
+      ],
+      skills: ['Microsoft Azure', 'Azure Databricks', 'Apache Spark', 'SQL', 'Microsoft Fabric', 'EDA', 'Data Visualization'],
+      images: []
+    },
     {
       id: 4,
       title: t('experience.superprof.title'),
