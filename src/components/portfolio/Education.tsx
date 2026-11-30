@@ -52,12 +52,12 @@ const Education = () => {
           {/* Education Timeline */}
           <div className="relative">
             {/* Animated Timeline Line with Gradient */}
-            <div className="absolute left-4 sm:left-8 md:left-1/2 transform md:-translate-x-px top-0 bottom-0 w-px bg-gradient-to-b from-primary/20 via-primary to-primary/20 rounded-full"></div>
+            <div className="absolute start-4 sm:start-8 md:start-1/2 transform md:-translate-x-px top-0 bottom-0 w-px bg-gradient-to-b from-primary/20 via-primary to-primary/20 rounded-full"></div>
             
             {/* Flowing Animation Line */}
             <div className="hidden md:block absolute left-1/2 transform -translate-x-px top-0 bottom-0 w-1 rounded-full overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary to-transparent animate-pulse opacity-60"></div>
-              <div className="absolute w-full h-20 bg-gradient-to-b from-blue-400 to-purple-500 rounded-full animate-bounce" style={{animationDelay: '0s', animationDuration: '3s'}}></div>
+              <div className="absolute w-full h-20 bg-gradient-to-b from-primary to-secondary rounded-full animate-bounce" style={{animationDelay: '0s', animationDuration: '3s'}}></div>
             </div>
 
             {/* Education Items */}
@@ -70,17 +70,17 @@ const Education = () => {
                     <>
                       {/* Curved Connection Line */}
                       <svg 
-                        className={`hidden md:block absolute top-16 w-32 h-32 z-5 ${
+                        className={`hidden md:block absolute top-16 w-32 h-32 z-5 left-1/2 ${
                           index % 2 === 0 
-                            ? 'left-12 md:left-1/2 md:-translate-x-16' 
-                            : 'left-12 md:left-1/2 md:translate-x-16'
+                            ? 'md:-translate-x-16 rtl:md:translate-x-16'
+                            : 'md:translate-x-16 rtl:md:-translate-x-16'
                         }`}
                         viewBox="0 0 100 100"
                       >
                         <defs>
                           <linearGradient id={`gradient-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor={index === 0 ? '#3B82F6' : index === 1 ? '#8B5CF6' : '#10B981'} />
-                            <stop offset="100%" stopColor={index === 0 ? '#8B5CF6' : index === 1 ? '#10B981' : '#F59E0B'} />
+                            <stop offset="0%" stopColor="hsl(var(--primary))" />
+                            <stop offset="100%" stopColor="hsl(var(--secondary))" />
                           </linearGradient>
                           <filter id={`glow-${index}`}>
                             <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
@@ -111,25 +111,25 @@ const Education = () => {
                       {/* Progress Arrow */}
                       <div className={`hidden md:block absolute top-24 z-10 ${
                         index % 2 === 0 
-                          ? 'left-20 md:left-1/2 md:-translate-x-8' 
-                          : 'left-20 md:left-1/2 md:translate-x-8'
+                          ? 'start-20 md:start-auto md:left-1/2 md:right-auto md:-translate-x-8 rtl:md:translate-x-8'
+                          : 'start-20 md:start-auto md:left-1/2 md:right-auto md:translate-x-8 rtl:md:-translate-x-8'
                       }`}>
-                        <div className="w-6 h-6 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center animate-bounce">
+                          <div className="w-6 h-6 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center animate-bounce">
                           <div className="w-2 h-2 bg-white rounded-full"></div>
                         </div>
-                        <div className="absolute -inset-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full opacity-20 animate-ping"></div>
+                        <div className="absolute -inset-2 bg-gradient-to-r from-primary to-secondary rounded-full opacity-20 animate-ping"></div>
                       </div>
                     </>
                   )}
 
                   {/* Enhanced Timeline Dot */}
-                  <div className="absolute left-4 sm:left-8 md:left-1/2 transform -translate-x-1/2 z-20">
+                  <div className="absolute start-4 sm:start-8 md:left-1/2 transform -translate-x-1/2 z-20">
                     {/* Outer Ring with Pulse */}
                     <div className="w-8 h-8 rounded-full border-4 border-background shadow-xl relative">
                       <div className={`w-full h-full rounded-full ${
                         edu.status === 'current' 
-                          ? 'bg-gradient-to-r from-green-400 to-blue-500 animate-pulse' 
-                          : 'bg-gradient-to-r from-purple-400 to-pink-500'
+                          ? 'bg-gradient-to-r from-primary to-secondary animate-pulse'
+                          : 'bg-gradient-to-r from-secondary to-accent'
                       }`}></div>
                       
                       {/* Inner Glow */}
@@ -143,19 +143,19 @@ const Education = () => {
                       {/* Ripple Effect for Current */}
                       {edu.status === 'current' && (
                         <>
-                          <div className="absolute -inset-2 border-2 border-green-400 rounded-full animate-ping opacity-60"></div>
-                          <div className="absolute -inset-4 border-2 border-blue-400 rounded-full animate-ping opacity-30" style={{animationDelay: '0.5s'}}></div>
+                          <div className="absolute -inset-2 border-2 border-primary rounded-full animate-ping opacity-60"></div>
+                          <div className="absolute -inset-4 border-2 border-secondary rounded-full animate-ping opacity-30" style={{animationDelay: '0.5s'}}></div>
                         </>
                       )}
                     </div>
                   </div>
 
                   {/* Content Card */}
-                  <div className={`w-full md:w-5/12 ml-10 sm:ml-16 md:ml-0 ${index % 2 === 0 ? 'md:mr-auto md:text-right' : 'md:ml-auto md:text-left'}`}>
+                  <div className={`w-full md:w-5/12 ms-10 sm:ms-16 md:ms-0 ${index % 2 === 0 ? 'md:me-auto md:text-end rtl:md:text-start' : 'md:ms-auto md:text-start rtl:md:text-end'}`}>
                     <div className="project-card p-6 hover-lift">
                       
                       {/* Institution Header */}
-                      <div className={`flex items-center space-x-3 sm:space-x-4 mb-4 ${index % 2 === 0 ? 'md:flex-row-reverse md:space-x-reverse' : ''}`}>
+                      <div className={`flex items-center gap-3 sm:gap-4 mb-4 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
                         {/* Enhanced Logo Container */}
                         <div className="relative w-14 h-14 sm:w-20 sm:h-20 bg-white rounded-xl flex items-center justify-center flex-shrink-0 p-2 sm:p-3 shadow-lg border border-gray-200/50">
                           <img 
@@ -179,13 +179,13 @@ const Education = () => {
                           
                           {/* Status Indicator */}
                           {edu.status === 'current' && (
-                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-pulse">
+                            <div className="absolute -top-1 -end-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-pulse">
                               <div className="w-full h-full bg-green-500 rounded-full"></div>
                             </div>
                           )}
                         </div>
 
-                        <div className={`flex-1 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                        <div className={`flex-1 ${index % 2 === 0 ? 'md:text-end rtl:md:text-start' : 'md:text-start rtl:md:text-end'}`}>
                           <h3 className="text-xl font-bold text-card-foreground mb-1 leading-tight">
                             {edu.degree}
                           </h3>
@@ -195,36 +195,36 @@ const Education = () => {
 
                       {/* Details */}
                       <div className="space-y-3">
-                        <div className={`flex items-center space-x-2 text-sm text-muted-foreground ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
-                          <MapPin className="h-4 w-4 text-blue-500" />
+                        <div className={`flex items-center gap-2 text-sm text-muted-foreground ${index % 2 === 0 ? 'md:justify-end rtl:md:justify-start' : 'md:justify-start rtl:md:justify-end'}`}>
+                          <MapPin className="h-4 w-4 text-primary" />
                           <span>{edu.location}</span>
                         </div>
                         
-                        <div className={`flex items-center space-x-2 text-sm text-muted-foreground ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
-                          <Calendar className="h-4 w-4 text-purple-500" />
+                        <div className={`flex items-center gap-2 text-sm text-muted-foreground ${index % 2 === 0 ? 'md:justify-end rtl:md:justify-start' : 'md:justify-start rtl:md:justify-end'}`}>
+                          <Calendar className="h-4 w-4 text-secondary" />
                           <span>{edu.period}</span>
                         </div>
 
-                        <div className={`flex items-center space-x-2 text-sm ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
-                          <Award className="h-4 w-4 text-amber-500" />
-                          <span className="font-medium text-amber-600 dark:text-amber-400">{edu.gpa}</span>
+                        <div className={`flex items-center gap-2 text-sm ${index % 2 === 0 ? 'md:justify-end rtl:md:justify-start' : 'md:justify-start rtl:md:justify-end'}`}>
+                          <Award className="h-4 w-4 text-warning" />
+                          <span className="font-medium text-foreground">{edu.gpa}</span>
                         </div>
                       </div>
 
                       {/* Description */}
-                      <p className={`text-muted-foreground mt-4 leading-relaxed text-sm ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                      <p className={`text-muted-foreground mt-4 leading-relaxed text-sm ${index % 2 === 0 ? 'md:text-end rtl:md:text-start' : 'md:text-start rtl:md:text-end'}`}>
                         {edu.description}
                       </p>
 
                       {/* Status Badge */}
-                      <div className={`mt-4 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                      <div className={`mt-4 ${index % 2 === 0 ? 'md:text-end rtl:md:text-start' : 'md:text-start rtl:md:text-end'}`}>
                         <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                           edu.status === 'current' 
                             ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800' 
-                            : 'bg-gray-100 text-gray-700 dark:bg-gray-800/50 dark:text-gray-300 border border-gray-200 dark:border-gray-700'
+                            : 'bg-muted text-muted-foreground border border-border'
                         }`}>
-                          <span className={`w-2 h-2 rounded-full mr-2 ${
-                            edu.status === 'current' ? 'bg-green-500 animate-pulse' : 'bg-gray-400'
+                          <span className={`w-2 h-2 rounded-full me-2 ${
+                            edu.status === 'current' ? 'bg-success animate-pulse' : 'bg-muted-foreground'
                           }`}></span>
                           {edu.gpa}
                         </span>

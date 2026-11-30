@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-// import profilePicture from '@/assets/profile_picture.jpeg';
 import profilePicture from '@/assets/pdp_othmane_sans_background.png';
 
 const Hero = () => {
@@ -12,10 +11,10 @@ const Hero = () => {
   const { t } = useLanguage();
 
   const roles = [
-    t('hero.role.student'),
-    t('hero.role.developer'),
-    t('hero.role.enthusiast'),
-    t('hero.role.solver')
+    t('hero.role.dataScientist'),
+    t('hero.role.dataAnalyst'),
+    t('hero.role.aiGenai'),
+    t('hero.role.fullStack')
   ];
 
   useEffect(() => {
@@ -36,7 +35,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen overflow-hidden bg-background pt-20 flex items-center justify-center"
+      className="relative min-h-screen min-h-[100dvh] overflow-hidden bg-background pt-20 flex items-center justify-center"
     >
       {/* Gradient Background */}
       <div className="absolute inset-0 hero-wash" />
@@ -45,19 +44,19 @@ const Hero = () => {
       <motion.div
         animate={{ x: [0, 34, 0], y: [0, -22, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-24 left-[8%] w-72 h-72 bg-primary/15 rounded-full blur-3xl"
+        className="absolute top-24 start-[8%] w-72 h-72 bg-primary/15 rounded-full blur-3xl"
       />
 
       <motion.div
         animate={{ x: [0, -34, 0], y: [0, 28, 0] }}
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-10 right-[8%] w-[26rem] h-[26rem] bg-emerald/15 rounded-full blur-3xl"
+        className="absolute bottom-10 end-[8%] w-[26rem] h-[26rem] bg-emerald/15 rounded-full blur-3xl"
       />
 
       {/* Grid Background */}
       <div className="absolute inset-0 opacity-[0.38] hero-grid" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 min-h-screen flex items-center justify-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-12 sm:py-16 flex items-center justify-center">
         <div className="text-center">
 
           {/* Photo de profil */}
@@ -67,10 +66,12 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1]}}
             className="relative mb-7"
           >
-            <div className="relative mx-auto w-40 h-46 md:w-52 md:h-60 hero-portrait">
+            <div className="relative mx-auto w-40 aspect-[4/5] md:w-52 hero-portrait">
               <img
                 src={profilePicture}
-                alt="Othmane Abder"
+                alt="Portrait of Othmane Abderrazik"
+                width={480}
+                height={600}
                 className="w-full h-full object-cover drop-shadow-2xl"
               />
 
@@ -93,7 +94,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-[-0.055em] mb-5"
+            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-[-0.055em] mb-5 break-words"
           >
             <span className="gradient-text">
               {t('hero.name')}
@@ -139,7 +140,7 @@ const Hero = () => {
               className="group px-7 py-6 text-base rounded-xl gradient-primary text-primary-foreground hover:brightness-105 active:scale-[0.98] transition-all duration-300 shadow-lg shadow-primary/20"
             >
               {t('hero.viewWork')}
-              <ArrowDown className="ml-2 group-hover:translate-y-1 transition-transform" />
+              <ArrowDown className="ms-2 group-hover:translate-y-1 transition-transform" />
             </Button>
 
             <Button
@@ -149,7 +150,7 @@ const Hero = () => {
               className="px-7 py-6 text-base rounded-xl border-primary/25 bg-background/40 hover:bg-primary/5 hover:border-primary/50 transition-all duration-300"
             >
               {t('hero.contact')}
-              <Mail className="ml-2" />
+              <Mail className="ms-2" />
             </Button>
           </motion.div>
 
@@ -165,6 +166,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="social-orb"
+              aria-label="GitHub profile"
             >
               <Github className="w-7 h-7" />
             </a>
@@ -174,6 +176,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="social-orb"
+              aria-label="LinkedIn profile"
             >
               <img
                 src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg"
@@ -187,6 +190,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="social-orb"
+              aria-label="LeetCode profile"
             >
               <img
                 src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/leetcode/leetcode-original.svg"
@@ -200,6 +204,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="social-orb"
+              aria-label="Hugging Face profile"
             >
               <img
                 src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/huggingface.svg"

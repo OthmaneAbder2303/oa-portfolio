@@ -1,9 +1,8 @@
-// src/components/Experience.tsx
 import { Briefcase, MapPin, Calendar, Users, Lightbulb, Eye } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 
 // Import logos
 import ucamLogo from '@/assets/logos/universities/uca_logo.png.avif'
@@ -247,7 +246,7 @@ const Experience = () => {
           {/* Professional Experience */}
           <div className="mb-16">
             <h3 className="text-2xl font-bold mb-8 flex items-center">
-              <Briefcase className="h-6 w-6 text-primary mr-3" />
+              <Briefcase className="h-6 w-6 text-primary me-3" />
               {t('experience.professional')}
             </h3>
             <div className="grid md:grid-cols-2 gap-5">
@@ -257,7 +256,7 @@ const Experience = () => {
                   className="project-card p-4 hover-lift relative overflow-hidden flex flex-col"
                   style={{
                     background: exp.brandColors.background,
-                    borderLeft: `4px solid ${exp.brandColors.primary}`
+                    borderInlineStart: `4px solid ${exp.brandColors.primary}`
                   }}
                 >
                   {/* Subtle pattern overlay */}
@@ -270,7 +269,7 @@ const Experience = () => {
                   />
 
                   {/* Header with Logo */}
-                  <div className="flex items-start space-x-3 mb-3 relative z-10">
+                  <div className="flex items-start gap-3 mb-3 relative z-10">
                     <div
                       className="w-11 h-11 rounded-lg bg-white border shadow-sm flex items-center justify-center p-1.5 flex-shrink-0"
                       style={{ borderColor: exp.brandColors.border }}
@@ -317,18 +316,18 @@ const Experience = () => {
                         className="inline-flex items-center text-sm font-medium underline underline-offset-4 hover:opacity-80"
                         style={{ color: exp.brandColors.primary }}
                       >
-                        View Superprof profile
+                        {t('experience.superprof.profile')}
                       </a>
                     </div>
                   )}
 
                   {/* Details */}
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3 text-xs text-muted-foreground relative z-10">
-                    <div className="flex items-center space-x-1">
+                    <div className="flex items-center gap-1">
                       <MapPin className="h-3.5 w-3.5" />
                       <span>{exp.location}</span>
                     </div>
-                    <div className="flex items-center space-x-1">
+                    <div className="flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5" />
                       <span>{exp.period}</span>
                     </div>
@@ -343,7 +342,7 @@ const Experience = () => {
                   <div className="mb-3 relative z-10">
                     <ul className="space-y-1 text-xs text-muted-foreground">
                       {exp.achievements.slice(0, MAX_ACHIEVEMENTS_PREVIEW).map((achievement, index) => (
-                        <li key={index} className="flex items-start space-x-2">
+                        <li key={index} className="flex items-start gap-2">
                           <div
                             className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
                             style={{ backgroundColor: exp.brandColors.primary }}
@@ -403,13 +402,13 @@ const Experience = () => {
                         }}
                         aria-label={`View details for ${exp.title}`}
                       >
-                        <Eye className="h-4 w-4 mr-2" />
+                        <Eye className="h-4 w-4 me-2" />
                         {t('experience.seeDetails')}
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="w-full max-w-[90vw] sm:max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
                       <DialogHeader>
-                        <DialogTitle className="flex items-center space-x-3 text-base sm:text-lg">
+                        <DialogTitle className="flex items-center gap-3 text-base sm:text-lg">
                           <img
                             src={exp.logo}
                             alt={`${exp.company} logo`}
@@ -418,6 +417,9 @@ const Experience = () => {
                           <span>{exp.title}</span>
                         </DialogTitle>
                       </DialogHeader>
+                      <DialogDescription className="sr-only">
+                        {exp.description}
+                      </DialogDescription>
                       <div className="space-y-4">
                         <p className="text-sm sm:text-base text-muted-foreground">
                           {exp.description}
@@ -428,7 +430,7 @@ const Experience = () => {
                           <h5 className="font-semibold mb-2">{t('experience.achievements')}</h5>
                           <ul className="space-y-1 text-sm text-muted-foreground">
                             {exp.achievements.map((achievement, index) => (
-                              <li key={index} className="flex items-start space-x-2">
+                              <li key={index} className="flex items-start gap-2">
                                 <div
                                   className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0"
                                   style={{ backgroundColor: exp.brandColors.primary }}
@@ -458,12 +460,21 @@ const Experience = () => {
                         {exp.images && exp.images.length > 0 ? (
                           exp.images.map((image, index) => (
                             <div key={index} className="space-y-2">
-                              <img
-                                src={image.src}
-                                alt={image.subtitle}
-                                className="w-full h-auto max-h-[40vh] sm:h-64 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                              <button
+                                type="button"
+                                className="block w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                aria-label={`View image: ${image.subtitle}`}
                                 onClick={() => setSelectedImage(image)}
-                              />
+                              >
+                                <img
+                                  src={image.src}
+                                  alt={image.subtitle}
+                                  width={960}
+                                  height={640}
+                                  loading="lazy"
+                                  className="w-full h-auto max-h-[40vh] sm:h-64 object-cover rounded-lg transition-opacity hover:opacity-90"
+                                />
+                              </button>
                               <p className="text-sm text-muted-foreground text-center font-medium">
                                 {image.subtitle}
                               </p>
@@ -485,7 +496,7 @@ const Experience = () => {
           {/* Extracurricular Activities */}
           <div>
             <h3 className="text-2xl font-bold mb-8 flex items-center">
-              <Users className="h-6 w-6 text-secondary mr-3" />
+              <Users className="h-6 w-6 text-secondary me-3" />
               {t('experience.leadership')}
             </h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -495,7 +506,7 @@ const Experience = () => {
                   className="project-card p-5 hover-lift relative overflow-hidden flex flex-col"
                   style={{
                     background: activity.brandColors.background,
-                    borderLeft: `4px solid ${activity.brandColors.primary}`
+                    borderInlineStart: `4px solid ${activity.brandColors.primary}`
                   }}
                 >
                   {/* Subtle pattern overlay */}
@@ -508,7 +519,7 @@ const Experience = () => {
                   />
 
                   {/* Header with Logo and Icon */}
-                  <div className="flex items-start space-x-3 mb-3 relative z-10">
+                  <div className="flex items-start gap-3 mb-3 relative z-10">
                     <div
                       className="w-11 h-11 rounded-lg bg-white border shadow-sm flex items-center justify-center p-1 flex-shrink-0"
                       style={{ borderColor: activity.brandColors.border }}
@@ -530,7 +541,7 @@ const Experience = () => {
                         {activity.organization}
                       </p>
                       <p className="text-muted-foreground text-xs flex items-center mt-1">
-                        <Calendar className="h-3 w-3 mr-1" />
+                        <Calendar className="h-3 w-3 me-1" />
                         {activity.period}
                       </p>
                     </div>
@@ -555,13 +566,13 @@ const Experience = () => {
                         }}
                         aria-label={`View details for ${activity.title}`}
                       >
-                        <Eye className="h-4 w-4 mr-2" />
+                        <Eye className="h-4 w-4 me-2" />
                         {t('experience.seeDetails')}
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="w-full max-w-[90vw] sm:max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
                       <DialogHeader>
-                        <DialogTitle className="flex items-center space-x-3 text-base sm:text-lg">
+                        <DialogTitle className="flex items-center gap-3 text-base sm:text-lg">
                           <img
                             src={activity.logo}
                             alt={`${activity.organization} logo`}
@@ -577,12 +588,21 @@ const Experience = () => {
                         {activity.images && activity.images.length > 0 ? (
                           activity.images.map((image, index) => (
                             <div key={index} className="space-y-2">
-                              <img
-                                src={image.src}
-                                alt={image.subtitle}
-                                className="w-full h-auto max-h-[40vh] sm:h-64 object-cover rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                              <button
+                                type="button"
+                                className="block w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                aria-label={`View image: ${image.subtitle}`}
                                 onClick={() => setSelectedImage(image)}
-                              />
+                              >
+                                <img
+                                  src={image.src}
+                                  alt={image.subtitle}
+                                  width={960}
+                                  height={640}
+                                  loading="lazy"
+                                  className="w-full h-auto max-h-[40vh] sm:h-64 object-cover rounded-lg transition-opacity hover:opacity-90"
+                                />
+                              </button>
                               <p className="text-sm text-muted-foreground text-center font-medium">
                                 {image.subtitle}
                               </p>

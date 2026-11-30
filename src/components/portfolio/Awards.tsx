@@ -94,7 +94,7 @@ const Awards = () => {
                       className="w-full h-48 object-cover transition-transform duration-300 hover:scale-105 cursor-pointer"
                     />
                   </a>
-                  <div className="absolute top-4 left-4">
+                  <div className="absolute top-4 start-4">
                     <div className="bg-warning text-warning-foreground px-3 py-1 rounded-full text-sm font-bold">
                       {award.rank}
                     </div>
@@ -102,7 +102,7 @@ const Awards = () => {
                 </div>
 
                 {/* Award Header */}
-                <div className="flex items-start space-x-3 mb-4">
+                <div className="flex items-start gap-3 mb-4">
                   <div className="w-16 h-16 bg-white border rounded-lg flex items-center justify-center p-2 flex-shrink-0 shadow-sm">
                     <img
                       src={award.logo}
@@ -127,15 +127,15 @@ const Awards = () => {
 
                 {/* Award Details */}
                 <div className="space-y-2 mb-4">
-                  <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Calendar className="h-4 w-4" />
                     <span>{award.date}</span>
                   </div>
-                  <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPin className="h-4 w-4" />
                     <span>{award.location}</span>
                   </div>
-                  <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Users className="h-4 w-4" />
                     <span>{award.participants} {t('awards.participants')}</span>
                   </div>
@@ -158,7 +158,7 @@ const Awards = () => {
                     onClick={() => handleLinkedInClick(award.linkedinUrl)}
                     className="hover:bg-blue-50 hover:border-blue-300 transition-colors"
                   >
-                    <Linkedin className="h-4 w-4 mr-2 text-blue-600" />
+                    <Linkedin className="h-4 w-4 me-2 text-blue-600" />
                     <span className="text-blue-600">{t('awards.seeDetails')}</span>
                   </Button>
                 </div>
@@ -168,7 +168,7 @@ const Awards = () => {
 
           {/* Call to Action */}
           <div className="text-center">
-            <div className="inline-flex items-center space-x-4 bg-gradient-card border rounded-lg p-6">
+            <div className="inline-flex items-center gap-4 bg-gradient-card border rounded-lg p-6">
               <div>
                 <h3 className="font-bold mb-2">{t('awards.moreAchievements')}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
@@ -178,7 +178,7 @@ const Awards = () => {
                   className="bg-blue-600 hover:bg-blue-700 text-white"
                   onClick={() => handleLinkedInClick('https://www.linkedin.com/in/oa23/')}
                 >
-                  <Linkedin className="h-4 w-4 mr-2" />
+                  <Linkedin className="h-4 w-4 me-2" />
                   {t('awards.viewLinkedin')}
                 </Button>
               </div>

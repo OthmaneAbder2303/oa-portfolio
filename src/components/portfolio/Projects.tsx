@@ -1,8 +1,9 @@
-import { ExternalLink, Github, Calendar, Award, Code, Eye, Image as ImageIcon } from 'lucide-react'
+import { Github, Calendar, Award, Code, Eye, Image as ImageIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useState } from 'react'
+import type { CSSProperties } from 'react'
 
 import smartrouteDiagram from '@/assets/projects/info_itin.jpg'
 import hackathonDiagram from '@/assets/projects/lm9dem-platform.png'
@@ -12,6 +13,83 @@ import lisDiagram from '@/assets/projects/medfile.jpg'
 import puzzleDiagram from '@/assets/projects/puzzle-game.png'
 import logClassificationDiagram from '@/assets/projects/log_class-docker.png'
 import airflowDiagram from '@/assets/projects/airflow-etl.png'
+import coderBuddyDiagram from '@/assets/projects/coder-buddy-agent-flow.svg'
+import ensaLogo from '@/assets/logos/universities/ensa.png'
+import um6pLogo from '@/assets/logos/universities/um6p.png'
+import um6p1337Logo from '@/assets/logos/universities/um6p&1337.png'
+
+type InstitutionKey = 'ensa' | 'um6p' | 'personal'
+type ProjectBrandStyle = CSSProperties & {
+  '--project-brand': string
+  '--project-accent': string
+  '--project-border': string
+  '--project-background': string
+  '--project-on-brand': string
+}
+
+const getProjectOnBrandColor = (color: string) => {
+  const hex = color.replace('#', '').slice(0, 6)
+  const channels = [0, 2, 4].map((offset) => {
+    const channel = Number.parseInt(hex.slice(offset, offset + 2), 16) / 255
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  })
+  const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+  return luminance > 0.179 ? '#111827' : '#ffffff'
+}
+
+const getProjectBrandStyle = (colors: {
+  primary: string
+  accent: string
+  border: string
+  background: string
+}): ProjectBrandStyle => ({
+  '--project-brand': colors.primary,
+  '--project-accent': colors.accent,
+  '--project-border': colors.border,
+  '--project-background': colors.background,
+  '--project-on-brand': getProjectOnBrandColor(colors.primary)
+})
+
+const institutionLogos: Record<InstitutionKey, { src: string; name: string }[]> = {
+  ensa: [{ src: ensaLogo, name: 'ENSA Marrakech' }],
+  um6p: [
+    { src: um6pLogo, name: 'UM6P' },
+    { src: um6p1337Logo, name: '1337' }
+  ],
+  personal: []
+}
+
+const InstitutionMark = ({
+  institutionKey,
+  institution,
+  large = false
+}: {
+  institutionKey: InstitutionKey
+  institution: string
+  large?: boolean
+}) => (
+  <div className="flex min-w-0 items-center gap-2">
+    {institutionLogos[institutionKey].length > 0 && (
+      <span className="inline-flex shrink-0 items-center gap-1" aria-hidden="true">
+        {institutionLogos[institutionKey].map((logo) => (
+          <img
+            key={logo.name}
+            src={logo.src}
+            alt=""
+            width={large ? 32 : 24}
+            height={large ? 32 : 24}
+            loading="lazy"
+            className={`${large ? 'h-8 w-8' : 'h-6 w-6'} rounded-sm bg-white object-contain`}
+            onError={(event) => {
+              event.currentTarget.style.display = 'none'
+            }}
+          />
+        ))}
+      </span>
+    )}
+    <span className="min-w-0 break-words">{institution}</span>
+  </div>
+)
 
 const Projects = () => {
   const { t } = useLanguage()
@@ -21,15 +99,42 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
+      title: t('projects.coderbuddy.title'),
+      description: t('projects.coderbuddy.description'),
+      period: t('projects.coderbuddy.period'),
+      institution: t('projects.personal'),
+      institutionKey: 'personal' as const,
+      technologies: ['LangGraph', 'Groq', 'Python', 'Multi-Agent', 'Pydantic', 'LangChain', 'Generative AI'],
+      category: t('projects.category.aiNlp'),
+      featured: true,
+      githubUrl: 'https://github.com/OthmaneAbder2303/agentic-ai_coder-buddy',
+      imageSrc: coderBuddyDiagram,
+      imageFit: 'contain' as const,
+      theme: 'coder-buddy',
+      brandColors: {
+        primary: '#F55036',
+        background: 'linear-gradient(135deg, rgba(245, 80, 54, 0.05) 0%, rgba(245, 80, 54, 0.02) 100%)',
+        accent: 'rgba(245, 80, 54, 0.1)',
+        border: 'rgba(245, 80, 54, 0.2)'
+      },
+      achievements: [
+        'Designed a three-agent LangGraph pipeline (Planner, Architect, Coder) that turns a natural language prompt into a complete project, file by file.',
+        'Used structured outputs with Pydantic models (Plan, TaskPlan) to pass reliable data between agents.',
+        'Built a tool-using ReAct coder agent with sandboxed file tools (read, write, list) restricted to a project root.',
+        'Added error handling and a retry mechanism for Groq JSON formatting errors, and tuned the coder prompt to prevent them.'
+      ]
+    },
+    {
+      id: 2,
       title: t('projects.airflow.title'),
       description: t('projects.airflow.description'),
       period: t('projects.airflow.period'),
       institution: t('projects.personal'),
+      institutionKey: 'personal' as const,
       technologies: ['Apache Airflow', 'Python', 'PostgreSQL', 'Docker', 'Grafana', 'Astro CLI', 'Open-Meteo API', 'ETL', 'Pytest'],
       category: t('projects.category.dataEngineering'),
       featured: true,
       githubUrl: 'https://github.com/OthmaneAbder2303/MLOPS-Production-Toolkit/tree/main/airflow-etl-pipeline',
-      demoUrl: '#',
       imageSrc: airflowDiagram,
       theme: 'airflow-etl',
       brandColors: {
@@ -46,16 +151,16 @@ const Projects = () => {
       ]
     },
     {
-      id: 2,
+      id: 3,
       title: t('projects.smartroute'),
       description: t('projects.smartroute.description'),
       period: t('projects.smartroute.period'),
       institution: 'ENSA Marrakech',
+      institutionKey: 'ensa' as const,
       technologies: ['Spring Boot', 'Angular', 'Python', 'Machine Learning', 'Graph Algorithms', 'XgBoost', 'Random Forest', 'Weather API', 'Flask', 'PostgreSQL'],
       category: t('projects.category.webMl'),
       featured: true,
       githubUrl: 'https://github.com/OthmaneAbder2303/SmartRoute',
-      demoUrl: '#',
       imageSrc: smartrouteDiagram,
       theme: 'smart-route',
       brandColors: {
@@ -72,17 +177,17 @@ const Projects = () => {
       ]
     },
     {
-      id: 3,
+      id: 4,
       title: t('projects.hackathon'),
       description: t('projects.hackathon.description'),
       period: t('projects.hackathon.period'),
       institution: 'UM6P - 1337',
+      institutionKey: 'um6p' as const,
       technologies: ['AI Agents', 'NLP', 'Speech Recognition', 'Generative AI', 'Web Search', 'Google Gemini'],
       category: t('projects.category.aiNlp'),
       featured: true,
       achievement: t('projects.hackathon.rank'),
       githubUrl: 'https://github.com/zakariaayl/HackAi_ZHO_logs',
-      demoUrl: '#',
       imageSrc: hackathonDiagram,
       theme: 'ai-hackathon',
       brandColors: {
@@ -99,11 +204,12 @@ const Projects = () => {
       ]
     },
     {
-      id: 4,
+      id: 5,
       title: t('projects.banking.title'),
       description: t('projects.banking.description'),
       period: t('projects.banking.period'),
       institution: 'ENSA Marrakech',
+      institutionKey: 'ensa' as const,
       technologies: ['JEE', 'Spring', 'Angular', 'REST API', 'PostgreSQL', 'Dialogflow'],
       category: t('projects.category.web'),
       featured: true,
@@ -124,17 +230,16 @@ const Projects = () => {
       ]
     },
     {
-      id: 5,
+      id: 6,
       title: t('projects.log.title'),
       description: t('projects.log_classification.description'),
       period: t('projects.log.period'),
       institution: t('projects.personal'),
-      // Added Docker and Sentence-Transformers to technologies
+      institutionKey: 'personal' as const,
       technologies: ['Python', 'BERT', 'Groq LLM', 'FastAPI', 'Docker', 'NLP', 'Regex'],
       category: t('projects.category.aiNlp'),
       featured: true,
       githubUrl: 'https://github.com/OthmaneAbder2303/log_classification_system',
-      demoUrl: '#',
       imageSrc: logClassificationDiagram,
       theme: 'log-classification',
       brandColors: {
@@ -151,11 +256,12 @@ const Projects = () => {
       ]
     },
     {
-      id: 6,
+      id: 7,
       title: t('projects.chatbot'),
       description: t('projects.chatbot.description'),
       period: t('projects.chatbot.period'),
       institution: t('projects.personal'),
+      institutionKey: 'personal' as const,
       technologies: ['Python', 'NLP', 'Dialogflow', 'FastAPI'],
       category: t('projects.category.aiChatbots'),
       featured: false,
@@ -176,11 +282,12 @@ const Projects = () => {
       ]
     },
     {
-      id: 7,
+      id: 8,
       title: t('projects.puzzle'),
       description: t('projects.puzzle.description'),
       period: t('projects.puzzle.period'),
       institution: 'ENSA Marrakech',
+      institutionKey: 'ensa' as const,
       technologies: ['Computer Vision', 'OpenCV', 'Python', 'Image Processing', 'AI', 'Transformers'],
       category: t('projects.category.computerVision'),
       featured: false,
@@ -201,11 +308,12 @@ const Projects = () => {
       ]
     },
     {
-      id: 8,
+      id: 9,
       title: t('projects.lis'),
       description: t('projects.lis.description'),
       period: t('projects.lis.period'),
       institution: 'ENSA Marrakech',
+      institutionKey: 'ensa' as const,
       technologies: ['Java', 'JavaFX', 'ESP32', 'Real-time Systems', 'MySQL'],
       category: t('projects.category.web'),
       featured: true,
@@ -227,13 +335,7 @@ const Projects = () => {
     },
   ]
 
-  const handleGithubClick = (url) => {
-    if (url && url !== '#') {
-      window.open(url, '_blank', 'noopener,noreferrer')
-    }
-  }
-
-  const handleDemoClick = (url) => {
+  const handleGithubClick = (url?: string) => {
     if (url && url !== '#') {
       window.open(url, '_blank', 'noopener,noreferrer')
     }
@@ -269,24 +371,28 @@ const Projects = () => {
             {projects.map((project) => (
               <div 
                 key={project.id} 
-                className="project-card p-6 hover-lift relative overflow-hidden group"
-                style={{ borderLeft: '4px solid hsl(var(--primary))' }}
+                className="project-card project-brand-card p-6 hover-lift relative overflow-hidden group"
+                style={{
+                  ...getProjectBrandStyle(project.brandColors),
+                  background: `${project.brandColors.background}, hsl(var(--card))`,
+                  borderInlineStart: `4px solid ${project.brandColors.primary}`
+                }}
               >
                 <div className="relative z-10">
                   {/* Project Image Preview */}
                   {project.imageSrc && (
-                    <div className="mb-6 rounded-lg overflow-hidden relative bg-black/5">
+                    <div className="mb-6 aspect-video rounded-lg overflow-hidden relative bg-muted/40">
                       {!imageLoaded[project.id] && !imageError[project.id] && (
-                        <div className="w-full h-48 flex items-center justify-center bg-primary/5">
-                          <div className="animate-pulse flex flex-col items-center space-y-2">
-                            <ImageIcon className="h-8 w-8 text-primary" />
-                            <span className="text-sm text-primary">{t('projects.loading')}</span>
+                        <div className="absolute inset-0 flex items-center justify-center bg-muted/40">
+                          <div className="animate-pulse flex flex-col items-center gap-2">
+                            <ImageIcon className="h-8 w-8 text-muted-foreground" />
+                            <span className="text-sm text-muted-foreground">{t('projects.loading')}</span>
                           </div>
                         </div>
                       )}
                       {imageError[project.id] ? (
-                        <div className="w-full h-48 flex items-center justify-center bg-primary/5">
-                          <div className="flex flex-col items-center space-y-2 text-muted-foreground">
+                        <div className="absolute inset-0 flex items-center justify-center bg-muted/40">
+                          <div className="flex flex-col items-center gap-2 text-muted-foreground">
                             <ImageIcon className="h-8 w-8" />
                             <span className="text-sm">{t('projects.preview')}</span>
                           </div>
@@ -294,12 +400,20 @@ const Projects = () => {
                       ) : (
                         <img
                           src={project.imageSrc}
-                          alt={`${project.title} workflow diagram`}
-                          className={`w-full h-48 object-cover transition-all duration-700 ease-out ${
+                          alt={`${project.title} project preview`}
+                          width={1200}
+                          height={675}
+                          ref={(image) => {
+                            if (image?.complete && !imageLoaded[project.id] && !imageError[project.id]) {
+                              if (image.naturalWidth > 0) handleImageLoad(project.id)
+                              else handleImageError(project.id)
+                            }
+                          }}
+                          className={`h-full w-full ${project.imageFit === 'contain' ? 'object-contain p-2' : 'object-cover'} transition-opacity duration-300 ${
                             imageLoaded[project.id] 
-                              ? 'opacity-100 scale-100' 
-                              : 'opacity-0 scale-95'
-                          } group-hover:scale-105`}
+                              ? 'opacity-100'
+                              : 'opacity-0'
+                          }`}
                           onLoad={() => handleImageLoad(project.id)}
                           onError={() => handleImageError(project.id)}
                           loading="lazy"
@@ -309,43 +423,48 @@ const Projects = () => {
                   )}
 
                   {/* Header */}
-                  <div className="flex items-start space-x-4 mb-4">
+                  <div className="flex min-w-0 items-start gap-4 mb-4">
                     <div className="flex-1">
                       <div className="flex justify-between items-start">
-                        <div>
+                        <div className="min-w-0">
                           <h3 className="text-lg font-bold text-card-foreground mb-1">
                             {project.title}
                           </h3>
-                          <p className="font-semibold text-sm text-primary">
-                            {project.institution}
-                          </p>
+                          <div className="font-semibold text-sm text-card-foreground/80">
+                            <InstitutionMark institutionKey={project.institutionKey} institution={project.institution} />
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Details */}
-                  <div className="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-6 mb-4 text-sm text-muted-foreground">
-                    <div className="flex items-center space-x-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 mb-4 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4" />
                       <span>{project.period}</span>
                     </div>
                   </div>
 
+                  {'achievement' in project && project.achievement && (
+                    <div className="project-brand-chip inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium mb-4">
+                      <Award className="h-3.5 w-3.5" />
+                      {project.achievement}
+                    </div>
+                  )}
+
                   {/* Category Badge */}
-                  <div className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary mb-4">
+                  <div className="project-brand-chip inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium mb-4">
                     <span>{project.category}</span>
                   </div>
 
-                  {/* Description - GARDÉ ICI */}
                   <p className="text-muted-foreground mb-4 leading-relaxed line-clamp-3">
                     {project.description}
                   </p>
 
-                  {/* Technologies - GARDÉ ICI */}
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {project.technologies.slice(0, 5).map((tech, index) => (
-                      <span key={index} className="px-3 py-1 text-xs rounded-full font-medium bg-primary/10 text-primary">
+                    {project.technologies.slice(0, 5).map((tech) => (
+                      <span key={tech} className="project-brand-chip inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium">
                         {tech}
                       </span>
                     ))}
@@ -362,34 +481,49 @@ const Projects = () => {
                       <Button 
                         variant="outline" 
                         size="sm"
-                        className="w-full text-sm border-primary/50 text-primary hover:bg-primary/5"
+                        className="project-brand-action w-full text-sm"
                       >
-                        <Eye className="h-4 w-4 mr-2" />
+                        <Eye className="h-4 w-4 me-2" />
                         {t('projects.viewDetails')}
                       </Button>
                     </DialogTrigger>
                     
-                    <DialogContent className="w-full max-w-[90vw] sm:max-w-3xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
+                    <DialogContent
+                      className="project-brand-dialog w-full max-w-[90vw] sm:max-w-3xl max-h-[90dvh] overflow-y-auto p-4 sm:p-6"
+                      style={{
+                        ...getProjectBrandStyle(project.brandColors)
+                      }}
+                    >
                       <DialogHeader>
-                        <DialogTitle className="flex items-center space-x-3 text-base sm:text-lg">
-                          <Code className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
+                        <DialogTitle className="flex min-w-0 items-center gap-3 text-base sm:text-lg">
+                          <Code className="w-6 h-6 sm:w-8 sm:h-8 project-brand-text" />
                           <span>{project.title}</span>
                         </DialogTitle>
+                        <DialogDescription>{project.description}</DialogDescription>
                       </DialogHeader>
                       <div className="space-y-4">
+                        <div className="project-brand-text font-semibold">
+                          <InstitutionMark institutionKey={project.institutionKey} institution={project.institution} large />
+                        </div>
                         {project.imageSrc && !imageError[project.id] && (
-                          <div className="rounded-lg overflow-hidden border-2 border-primary/20">
-                            <img src={project.imageSrc} alt={project.title} className="w-full h-auto object-contain max-h-96" />
+                          <div className="rounded-lg overflow-hidden border" style={{ borderColor: project.brandColors.border }}>
+                            <img
+                              src={project.imageSrc}
+                              alt={`${project.title} project preview`}
+                              width={1200}
+                              height={675}
+                              loading="lazy"
+                              className={`w-full max-h-96 ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                            />
                           </div>
                         )}
 
-                        {/* Achievements - AFFICHÉS UNIQUEMENT ICI */}
                         <div>
                           <h4 className="font-semibold mb-2">{t('projects.achievements')}</h4>
                           <ul className="space-y-1 text-sm text-muted-foreground">
                             {project.achievements.map((achievement, index) => (
-                              <li key={index} className="flex items-start space-x-2">
-                                <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0 bg-primary" />
+                              <li key={index} className="flex items-start gap-2">
+                                <div className="project-brand-dot w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" />
                                 <span>{achievement}</span>
                               </li>
                             ))}
@@ -399,18 +533,18 @@ const Projects = () => {
                         <div>
                           <h4 className="font-semibold mb-2">{t('projects.techStack')}</h4>
                           <div className="flex flex-wrap gap-2">
-                            {project.technologies.map((tech, index) => (
-                              <span key={index} className="px-3 py-1 text-xs rounded-full font-medium bg-primary/10 text-primary">
+                            {project.technologies.map((tech) => (
+                              <span key={tech} className="project-brand-chip inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium">
                                 {tech}
                               </span>
                             ))}
                           </div>
                         </div>
 
-                        <div className="flex space-x-2 pt-4">
+                        <div className="flex gap-2 pt-4">
                           {project.githubUrl && (
-                            <Button onClick={() => handleGithubClick(project.githubUrl)} className="flex-1 gradient-primary text-primary-foreground">
-                              <Github className="h-4 w-4 mr-2" />
+                            <Button onClick={() => handleGithubClick(project.githubUrl)} className="flex-1 project-brand-filled-action">
+                              <Github className="h-4 w-4 me-2" />
                               {t('projects.viewCode')}
                             </Button>
                           )}
@@ -425,14 +559,14 @@ const Projects = () => {
 
           {/* Call to Action */}
           <div className="text-center mt-16">
-            <div className="inline-flex items-center space-x-4 bg-gradient-card border rounded-lg p-6">
+            <div className="inline-flex items-center gap-4 bg-gradient-card border rounded-lg p-6">
               <div>
                 <h3 className="font-bold mb-2">{t('projects.cta.title')}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   {t('projects.cta.description')}
                 </p>
                 <Button className="gradient-primary text-white" onClick={() => window.open('https://github.com/OthmaneAbder2303', '_blank', 'noopener,noreferrer')}>
-                  <Github className="h-4 w-4 mr-2" />
+                  <Github className="h-4 w-4 me-2" />
                   {t('projects.cta.button')}
                 </Button>
               </div>

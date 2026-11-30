@@ -87,7 +87,7 @@ const About = () => {
               </motion.p>
 
               <motion.div variants={itemVariants} className="pt-4">
-                <div className="inline-flex items-center space-x-2 bg-primary/10 rounded-full px-6 py-3 border border-primary/20">
+                <div className="inline-flex items-center gap-2 bg-primary/10 rounded-full px-6 py-3 border border-primary/20">
                   <div className="w-3 h-3 bg-success rounded-full animate-pulse" />
                   <span className="text-sm font-medium">{t('about.available')}</span>
                 </div>
