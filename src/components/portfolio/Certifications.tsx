@@ -1,4 +1,5 @@
 import { ExternalLink, Award, Calendar, Building } from 'lucide-react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/contexts/LanguageContext'
 import DirText from '@/components/ui/DirText'
@@ -13,7 +14,36 @@ import ibmLogo from '@/assets/logos/platforms/ibm.png'
 import googledevLogo from '@/assets/logos/platforms/google-developers.png'
 import oracleLogo from '@/assets/logos/companies/oracle.png'
 import toeicLogo from '@/assets/logos/organizations/ets_toeic.png'
-// import anthropicLogo from '@/assets/logos/companies/anthropic.png'
+const CertificationLogo = ({
+  src,
+  alt,
+  className,
+  fallbackClassName,
+}: {
+  src: string
+  alt: string
+  className: string
+  fallbackClassName: string
+}) => {
+  const [failed, setFailed] = useState(false)
+
+  if (failed) {
+    return <Award className={fallbackClassName} aria-hidden="true" />
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      loading="lazy"
+      onError={() => {
+        console.error(`Failed to load certification logo: ${alt}`)
+        setFailed(true)
+      }}
+    />
+  )
+}
 
 const Certifications = () => {
   const { t } = useLanguage()
@@ -145,23 +175,18 @@ const Certifications = () => {
                   
                   {/* Certificate Icon & Basic Info */}
                   <div className="lg:col-span-1">
-                    <div className="flex items-center space-x-4 lg:flex-col lg:space-x-0 lg:space-y-4 lg:text-center">
+                    <div className="flex items-center gap-4 lg:flex-col lg:text-center">
                       <div className="w-24 h-24 md:w-32 md:h-32 bg-gradient-primary rounded-xl flex items-center justify-center flex-shrink-0">
-                        <img 
-                          src={cert.issuerLogo} 
+                        <CertificationLogo
+                          src={cert.issuerLogo}
                           alt={cert.issuer}
                           className="w-20 h-20 md:w-28 md:h-28 object-contain filter-primary"
-                          onError={(e) => {
-                            console.error(`Failed to load ${cert.issuer} logo:`, e);
-                            e.currentTarget.src = 'fallback';
-                            e.currentTarget.style.display = 'none';
-                            e.currentTarget.parentElement.innerHTML = '<svg class="h-20 md:h-28 w-20 md:w-28 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>';
-                          }}
+                          fallbackClassName="w-20 h-20 md:w-28 md:h-28 text-primary"
                         />
                       </div>
                       <div className="lg:text-center">
                         <div className="text-sm text-muted-foreground flex items-center lg:justify-center">
-                          <Calendar className="h-4 w-4 mr-1" />
+                          <Calendar className="h-4 w-4 me-1" />
                           {cert.date}
                         </div>
                       </div>
@@ -174,7 +199,7 @@ const Certifications = () => {
                       {cert.title}
                     </h3>
                     
-                    <div className="flex items-center space-x-2 mb-3">
+                    <div className="flex items-center gap-2 mb-3">
                       <Building className="h-4 w-4 text-muted-foreground" />
                       <span className="font-semibold text-primary">{cert.issuer}</span>
                     </div>
@@ -200,7 +225,7 @@ const Certifications = () => {
                   </div>
 
                   {/* Credential Info & Actions */}
-                  <div className="lg:col-span-1 lg:text-right">
+                  <div className="lg:col-span-1 lg:text-end">
                     <div className="space-y-4">
                       
                       {/* Credential ID */}
@@ -210,14 +235,11 @@ const Certifications = () => {
                       </div>
 
                       {/* View Credential Button */}
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="w-full border-primary text-primary hover:bg-primary hover:text-white"
-                        onClick={() => window.open(cert.credentialUrl, '_blank')}
-                      >
-                        <ExternalLink className="h-4 w-4 mr-2" />
-                        {t('certifications.viewCredential')}
+                      <Button asChild variant="outline" size="sm" className="w-full">
+                        <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="h-4 w-4 me-2" />
+                          {t('certifications.viewCredential')}
+                        </a>
                       </Button>
                     </div>
                   </div>
@@ -231,27 +253,24 @@ const Certifications = () => {
             <h3 className="text-xl font-bold mb-8">{t('certifications.learningPlatforms')}</h3>
             <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-6 max-w-6xl mx-auto">
               {learningPlatforms.map((platform, index) => (
-                <div
+                <a
                   key={index}
-                  className="project-card p-6 text-center hover-lift cursor-pointer"
-                  onClick={() => window.open(platform.url, '_blank')}
+                  href={platform.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-card p-6 text-center hover-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="w-16 h-16 md:w-20 md:h-20 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                    <img 
-                      src={platform.logo} 
+                    <CertificationLogo
+                      src={platform.logo}
                       alt={platform.name}
                       className="w-12 h-12 md:w-16 md:h-16 object-contain filter-primary"
-                      onError={(e) => {
-                        console.error(`Failed to load ${platform.name} logo:`, e);
-                        e.currentTarget.src = 'fallback';
-                        e.currentTarget.style.display = 'none';
-                        e.currentTarget.parentElement.innerHTML = '<svg class="h-12 md:h-16 w-12 md:w-16 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>';
-                      }}
+                      fallbackClassName="w-12 h-12 md:w-16 md:h-16 text-primary"
                     />
                   </div>
                   <h4 className="font-semibold mb-2 text-sm"><DirText>{platform.name}</DirText></h4>
                   <DirText className="text-xs text-muted-foreground">{platform.description}</DirText>
-                </div>
+                </a>
               ))}
 
             </div>
@@ -259,16 +278,16 @@ const Certifications = () => {
 
           {/* Call to Action */}
           <div className="text-center mt-16">
-            <div className="inline-flex items-center space-x-4 bg-gradient-card border rounded-lg p-6">
+            <div className="inline-flex items-center gap-4 bg-gradient-card border rounded-lg p-6">
               <div>
                 <h3 className="font-bold mb-2">{t('certifications.continuousLearning')}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   {t('certifications.continuousLearningDesc')}
                 </p>
-                <Button className="gradient-primary text-white">
-                  <Award className="h-4 w-4 mr-2" />
+                <p className="inline-flex items-center justify-center font-medium text-muted-foreground">
+                  <Award className="h-4 w-4 me-2" />
                   {t('certifications.viewAllCredentials')}
-                </Button>
+                </p>
               </div>
             </div>
           </div>

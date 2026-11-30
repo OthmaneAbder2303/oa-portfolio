@@ -16,16 +16,11 @@ const Contact = () => {
       label: t('contact.email'),
       value: 'othmane232004@gmail.com',
       href: 'mailto:othmane232004@gmail.com',
-      bgColor: 'bg-orange-200 dark:bg-orange-900',
-      textColor: 'text-orange-800 dark:text-orange-200'
     },
     {
       icon: MapPin,
       label: t('contact.location'),
       value: t('contact.locationValue'),
-      href: '#',
-      bgColor: 'bg-blue-200 dark:bg-blue-900',
-      textColor: 'text-blue-800 dark:text-blue-200'
     }
   ]
 
@@ -99,23 +94,32 @@ const Contact = () => {
 
               {/* Contact Methods */}
               <div className="space-y-3 mb-5">
-                {contactInfo.map((contact, idx) => (
-                  <a
-                    key={idx}
-                    href={contact.href}
-                    className={`flex items-center space-x-3 p-3 rounded-lg border hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md group ${contact.bgColor}`}
-                  >
-                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${contact.bgColor}`}>
-                      <contact.icon className={`h-4 w-4 ${contact.textColor}`} />
-                    </div>
-                    <div>
-                      <div className={`font-semibold text-sm text-card-foreground group-hover:text-primary transition-colors ${contact.textColor}`}>
-                        {contact.label}
+                {contactInfo.map((contact, idx) => {
+                  const content = (
+                    <>
+                      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                        <contact.icon className="h-4 w-4 text-primary" />
                       </div>
-                      <div className="text-muted-foreground text-sm">{contact.value}</div>
+                      <div>
+                        <div className="text-sm font-semibold text-card-foreground transition-colors group-hover:text-primary">
+                          {contact.label}
+                        </div>
+                        <div className="text-muted-foreground text-sm">{contact.value}</div>
+                      </div>
+                    </>
+                  )
+                  const className = 'flex items-center gap-3 rounded-lg border bg-card p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:shadow-md group'
+
+                  return contact.href ? (
+                    <a key={idx} href={contact.href} className={className}>
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={idx} className={className}>
+                      {content}
                     </div>
-                  </a>
-                ))}
+                  )
+                })}
               </div>
 
               {/* Quick Stats */}
@@ -133,19 +137,15 @@ const Contact = () => {
               <div className="project-card p-4">
                 <h4 className="font-bold text-sm mb-2">{t('contact.availableFor')}</h4>
                 <ul className="space-y-1.5 text-xs text-muted-foreground">
-                  <li className="flex items-center space-x-2">
+                  <li className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 bg-primary rounded-full" />
                     <span>{t('contact.fullTime')}</span>
                   </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-1.5 h-1.5 bg-primary rounded-full" />
-                    <span>{t('contact.internship')}</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
+                  <li className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 bg-primary rounded-full" />
                     <span>{t('contact.freelance')}</span>
                   </li>
-                  <li className="flex items-center space-x-2">
+                  <li className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 bg-primary rounded-full" />
                     <span>{t('contact.collaboration')}</span>
                   </li>
@@ -165,7 +165,7 @@ const Contact = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center space-x-3 p-3 rounded-lg border hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md group ${social.bgColor}`}
+                    className={`flex items-center gap-3 p-3 rounded-lg border hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md group ${social.bgColor}`}
                   >
                     <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${social.bgColor}`}>
                       <img 
@@ -199,13 +199,11 @@ const Contact = () => {
                 <p className="text-muted-foreground mb-4 text-xs">
                   {t('contact.readyDescription')}
                 </p>
-                <Button 
-                  size="sm"
-                  className="gradient-primary text-white w-full"
-                  onClick={() => window.open('mailto:othmane232004@gmail.com', '_blank')}
-                >
-                  <Mail className="h-4 w-4 mr-2" />
-                  {t('contact.sendEmail')}
+                <Button asChild size="sm" className="gradient-primary text-white w-full">
+                  <a href="mailto:othmane232004@gmail.com">
+                    <Mail className="h-4 w-4 me-2" />
+                    {t('contact.sendEmail')}
+                  </a>
                 </Button>
               </div>
             </div>

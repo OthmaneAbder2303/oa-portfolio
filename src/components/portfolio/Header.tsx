@@ -48,12 +48,12 @@ const Header = () => {
   const languages = [
     { code: 'en' as Language, name: 'English', flag: '🇺🇸' },
     { code: 'fr' as Language, name: 'Français', flag: '🇫🇷' },
-    { code: 'ar' as Language, name: 'العربية', flag: '🇸🇦' }, // Changed to Saudi Arabia flag
+    { code: 'ar' as Language, name: 'العربية', flag: '🇸🇦' },
   ]
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         isScrolled 
           ? 'bg-background/80 backdrop-blur-lg border-b border-border shadow-lg transform translate-y-0' 
           : 'bg-transparent transform translate-y-0'
@@ -62,8 +62,10 @@ const Header = () => {
       <nav className="container-responsive">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Profile Picture Logo */}
-          <div 
-            className="cursor-pointer group"
+          <button
+            type="button"
+            aria-label={t('nav.home')}
+            className="group rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             onClick={() => scrollToSection('home')}
           >
             <img
@@ -84,21 +86,21 @@ const Header = () => {
             >
               OA
             </div>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center gap-1">
             {navItems.map((item, index) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="relative px-3 py-2 text-sm text-foreground/70 hover:text-foreground transition-colors duration-200 font-medium group rounded-lg"
+                className="relative rounded-lg px-3 py-2 text-sm font-medium text-foreground/70 transition-colors duration-200 group hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 {/* Animated background */}
-                <div className="absolute inset-0 bg-primary/[0.07] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-lg"></div>
+                <div className="absolute inset-0 bg-primary/[0.07] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rtl:origin-right rounded-lg"></div>
                 
                 {/* Sliding underline */}
-                <div className="absolute bottom-0 left-3 right-3 h-px bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div className="absolute bottom-0 inset-x-3 h-px bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
                 
                 {/* Text with subtle animation */}
                 <span className="relative z-10 group-hover:translate-y-[-1px] transition-transform duration-200">
@@ -110,11 +112,11 @@ const Header = () => {
           </div>
 
           {/* Right Side Controls */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             {/* Language Selector */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-10 w-10">
+                <Button variant="ghost" size="icon" className="h-10 w-10" aria-label={t('nav.language')}>
                   <Globe className="h-5 w-5" />
                 </Button>
               </DropdownMenuTrigger>
@@ -123,7 +125,7 @@ const Header = () => {
                   <DropdownMenuItem
                     key={lang.code}
                     onClick={() => setLanguage(lang.code)}
-                    className={`flex items-center space-x-2 ${
+                    className={`flex items-center gap-2 ${
                       language === lang.code ? 'bg-primary/10' : ''
                     }`}
                   >
@@ -142,6 +144,9 @@ const Header = () => {
               variant="ghost"
               size="icon"
               className="lg:hidden h-10 w-10"
+              aria-label={isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? (
@@ -156,16 +161,16 @@ const Header = () => {
         {/* Mobile Menu */}
         <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }} className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border shadow-lg overflow-hidden">
+          <motion.div id="mobile-navigation" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }} className="lg:hidden absolute top-full inset-x-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-background/95 backdrop-blur-xl border-b border-border shadow-lg">
             <div className="py-4 space-y-1">
               {navItems.map((item, index) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left px-6 py-4 text-foreground/80 hover:text-primary hover:bg-gradient-to-r hover:from-primary/10 hover:to-transparent transition-all duration-300 relative group overflow-hidden transform hover:translate-x-2"
+                  className="relative block w-full overflow-hidden px-6 py-4 text-start text-foreground/80 transition-all duration-300 group hover:bg-gradient-to-r hover:from-primary/10 hover:to-transparent hover:text-primary hover:translate-x-2 rtl:hover:-translate-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                 >
                   {/* Mobile menu item glow effect */}
-                  <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-primary/60 scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-center"></div>
+                  <div className="absolute start-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-primary/60 scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-center"></div>
                   
                   {/* Content */}
                   <span className="relative z-10 group-hover:font-semibold transition-all duration-200">

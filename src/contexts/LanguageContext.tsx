@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react'
+import React, { createContext, useContext, useState, ReactNode, useLayoutEffect } from 'react'
 
 export type Language = 'en' | 'fr' | 'ar'
 
@@ -20,13 +20,17 @@ const translations = {
     'nav.certifications': 'Certifications',
     'nav.awards': 'Awards',
     'nav.contact': 'Contact',
+    'nav.language': 'Change language',
+    'nav.toggleTheme': 'Toggle color theme',
+    'nav.openMenu': 'Open navigation menu',
+    'nav.closeMenu': 'Close navigation menu',
 
     // Hero
     'hero.greeting': 'Hi, I\'m',
     'hero.name': 'Othmane Abderrazik',
     'hero.title': 'Data Scientist',
-    'hero.description': 'Data Scientist at The Adecco Group, building cloud data solutions and impactful BI experiences with a strong focus on Data Science, AI, and Full-Stack engineering.',
-    'hero.specialization': 'Data Science, AI & Full-Stack Engineer',
+    'hero.description': 'I turn data into insights and useful products, from analysis and BI to cloud data engineering. I am especially interested in AI and generative AI, and have been building software for years.',
+    'hero.specialization': 'Data Science, Analytics & AI',
     'hero.cta.projects': 'View Projects',
     'hero.contact': 'Get In Touch',
     'hero.viewWork': 'See My Work',
@@ -34,7 +38,7 @@ const translations = {
 
     // About
     'about.title': 'About Me',
-    'about.description': 'Data Scientist at The Adecco Group, focused on Data Science, AI, cloud data platforms, and Full-Stack development.',
+    'about.description': 'Data Scientist at The Adecco Group in Lyon, I design cloud data solutions and impactful BI experiences. My work spans data analysis, data science, and data engineering, with a strong interest in AI and generative AI.',
 
     // Education
     'education.title': 'Education',
@@ -101,27 +105,28 @@ const translations = {
     'experience.dofic.achievement3': 'Managed tasks and workflows using Jira and GitLab',
     'experience.dofic.achievement4': 'Applied prompt engineering techniques to design and optimize AI-driven features',
 
+    // Professional Experience - Adecco
     'experience.adecco.title': 'Data Scientist - SDM Back Office BI',
     'experience.adecco.company': 'The Adecco Group',
     'experience.adecco.location': 'Lyon, France',
     'experience.adecco.period': 'September 2026 – Present',
     'experience.adecco.type': 'Work-Study Program',
-    'experience.adecco.description': 'Designing and maintaining cloud data workflows for SDM Back Office BI, combining Data Science, BI, and modern data-platform practices.',
+    'experience.adecco.description': 'Designing and maintaining cloud data workflows for SDM Back Office BI, combining data science, business intelligence, and modern data-platform practices.',
     'experience.adecco.achievement1': 'Designing and maintaining data workflows with Microsoft Azure, Azure Databricks (Apache Spark, SQL, and automated jobs), and Microsoft Fabric.',
-    'experience.adecco.achievement2': 'Conducting Exploratory Data Analysis (EDA) and building impactful data visualizations to support BI and business operations.',
+    'experience.adecco.achievement2': 'Conducting exploratory data analysis and building impactful visualizations to support BI and business operations.',
 
-
+    // Professional Experience - Superprof
     'experience.superprof.title': 'Computer Science & Mathematics Tutor',
     'experience.superprof.company': 'Superprof',
     'experience.superprof.location': 'France · Remote',
-    'experience.superprof.period': 'Sep 2025 – Present',
+    'experience.superprof.period': 'September 2025 – Present',
     'experience.superprof.type': 'Freelance',
-    'experience.superprof.description': 'Provide personalized one-on-one tutoring in computer science, Python programming, and advanced mathematics, helping students strengthen their problem-solving and analytical skills.',
-    'experience.superprof.achievement1': 'Deliver personalized tutoring in computer science, Python, and university-level mathematics',
-    'experience.superprof.achievement2': 'Explain programming concepts, variable scope, list mutations, loops, and sorting algorithms through practical examples',
-    'experience.superprof.achievement3': 'Teach statistical theory, linear algebra, and matrix-based recurrence relations through structured problem-solving sessions',
-    'experience.superprof.achievement4': 'Develop customized exercises and quizzes to strengthen debugging habits, coding practices, and academic confidence',
-
+    'experience.superprof.description': 'I provide personalized tutoring in computer science, Python programming, and advanced mathematics, helping students strengthen their problem-solving and analytical skills.',
+    'experience.superprof.achievement1': 'Delivering personalized tutoring in computer science, Python, and university-level mathematics.',
+    'experience.superprof.achievement2': 'Explaining programming concepts, variable scope, list mutations, loops, and sorting algorithms through practical examples.',
+    'experience.superprof.achievement3': 'Teaching statistics, linear algebra, and matrix-based recurrence relations through structured problem-solving sessions.',
+    'experience.superprof.achievement4': 'Developing customized exercises and quizzes to strengthen debugging habits, coding practices, and academic confidence.',
+    'experience.superprof.profile': 'View Superprof profile',
         
     // Extracurricular Activities - JLM
     'experience.jlm.title': 'Head of the Social Action Cell',
@@ -150,6 +155,10 @@ const translations = {
 
     // Projects
     'projects.title': 'Featured Projects',
+    'projects.coderbuddy.title': 'Coder Buddy: AI Coding Assistant',
+    'projects.coderbuddy.description': 'Multi-agent AI coding assistant built with LangGraph and Groq. A Planner, an Architect and a Coder agent collaborate to turn a natural language request into a complete, working project written directly to files.',
+    'projects.airflow.title': 'Airflow Weather ETL Pipeline',
+    'projects.airflow.description': 'Automated ETL pipeline orchestrated with Apache Airflow that periodically extracts weather data from the Open-Meteo API, transforms it and stores it in PostgreSQL, with a Dockerized stack including Grafana for visualization.',
     'projects.smartroute': 'SmartRoute - Intelligent Transport Planning',
     'projects.smartroute.description': 'A web application for optimized route planning based on traffic and weather conditions, integrating graph algorithms and machine learning models.',
     'projects.hackathon': 'Smart Bureaucracy Assistant (HackAI)',
@@ -160,20 +169,28 @@ const translations = {
     'projects.lis.description': 'Laboratory management system with wireless communication via ESP32 and real-time data synchronization.',
     'projects.puzzle': 'AI-Powered Image Puzzle Solver',
     'projects.puzzle.description': 'Intelligent system for automatically reconstructing images from unordered fragments using computer vision techniques.',
-    'projects.log.title': 'LogPulse: Hybrid Log Analytics',
     'projects.log_classification': 'LogPulse: Hybrid Intelligence Classification',
     'projects.log_classification.description': 'A multi-layered log analysis engine combining Regex patterns, BERT embeddings, and Groq-powered LLMs. Features a source-aware escalation pipeline designed for high-precision monitoring and real-time system analytics.',
-    'projects.banking.title': 'E-Banking Management System',
-    'projects.banking.description': 'A web-based banking platform for managing customers, accounts, and financial transactions with secure authentication.',
-    'projects.airflow.title': 'Airflow Weather ETL Pipeline',
-    'projects.airflow.description': 'Automated ETL pipeline orchestrated with Apache Airflow that periodically extracts weather data from the Open-Meteo API, transforms it and stores it in PostgreSQL, with a Dockerized stack including Grafana for visualization.',
-    'projects.category.dataEngineering': 'Data Engineering',
+
     // Skills
     "skills.title": "Technical Skills",
     "skills.languages": "Programming Languages",
     "skills.frameworks_libraries": "Frameworks & Libraries",
     "skills.tools_platforms": "Tools & Platforms",
     "skills.environments": "Development Environments",
+    "skills.subtitle": "From data science and AI to production-ready applications",
+    "skills.category.dataScience.title": "Data Science & Analytics",
+    "skills.category.dataScience.description": "Statistical analysis, data exploration, and classical machine learning",
+    "skills.category.bigData.title": "Data Engineering & Big Data",
+    "skills.category.bigData.description": "Distributed processing, orchestration, and modern data platforms",
+    "skills.category.deepLearning.title": "Machine Learning & Generative AI",
+    "skills.category.deepLearning.description": "Deep learning, computer vision, and LLM-powered applications",
+    "skills.category.fullStack.title": "Web & Application Development",
+    "skills.category.fullStack.description": "Frontend interfaces, backend APIs, and relational databases",
+    "skills.category.devopsCloud.title": "Cloud & DevOps",
+    "skills.category.devopsCloud.description": "Cloud platforms, containers, CI/CD, and deployment",
+    "skills.category.tools.title": "Developer Tools & Workflow",
+    "skills.category.tools.description": "IDEs, API testing, project management, and technical documentation",
 
 
     // Certifications
@@ -256,11 +273,11 @@ const translations = {
     'contact.leetcode': 'LeetCode',
     'contact.hackerrank': 'HackerRank',
 
-    'hero.role.student': 'Data Scientist',
-    'hero.role.developer': 'Data Science & AI Specialist',
-    'hero.role.enthusiast': 'Full-Stack Engineer',
-    'hero.role.solver': 'Cloud Data & BI Practitioner',
-    'about.detail': 'Based in Lyon, I work as a Data Scientist at The Adecco Group, designing cloud data workflows and actionable BI solutions. My background combines Data Science and AI with Full-Stack development, allowing me to take ideas from data exploration to reliable, user-focused applications.',
+    'hero.role.dataScientist': 'Data Scientist',
+    'hero.role.dataAnalyst': 'Data Analyst & Data Engineer',
+    'hero.role.aiGenai': 'AI & GenAI Enthusiast',
+    'hero.role.fullStack': 'Full-Stack Developer',
+    'about.detail': 'Based in Lyon, I work as a Data Scientist at The Adecco Group, designing cloud data workflows and actionable BI solutions. With a long-standing practice in software development, I combine data science and AI with full-stack engineering to take ideas from data exploration to reliable, user-focused applications.',
     'about.stat.projects': 'Projects',
     'about.stat.awards': 'Awards',
     'about.stat.certifications': 'Certifications',
@@ -282,7 +299,9 @@ const translations = {
     'projects.cta.title': 'Interested in my work?',
     'projects.cta.description': 'Check out my GitHub for more projects and contributions',
     'projects.cta.button': 'View GitHub Profile',
-
+    'projects.banking.title': 'E-Banking Management System',
+    'projects.banking.description': 'A web-based banking platform for managing customers, accounts, and financial transactions with secure authentication.',
+    'projects.log.title': 'LogPulse: Hybrid Log Analytics',
     'contact.connect': "Let's Connect",
     'contact.findOnline': 'Find Me Online',
     'contact.responseTime': 'Response Time',
@@ -292,9 +311,8 @@ const translations = {
     'contact.yes': 'Yes',
     'contact.availableFor': 'Available for:',
     'contact.fullTime': 'Full-time opportunities',
-    'contact.internship': 'Internship programs',
     'contact.freelance': 'Freelance projects',
-    'contact.collaboration': 'Collaboration opportunities',
+    'contact.collaboration': 'Collaboration opportunities in all languages',
     'contact.ready': 'Ready to Connect?',
     'contact.readyDescription': "Send me an email and let's discuss how we can work together on exciting projects.",
     'contact.sendEmail': 'Send Email',
@@ -302,6 +320,8 @@ const translations = {
     'contact.locationValue': 'France',
     'notFound.message': 'Oops! Page not found',
     'notFound.home': 'Return to Home',
+    'projects.coderbuddy.period': 'Apr 2026',
+    'projects.airflow.period': 'Feb 2026',
     'projects.smartroute.period': 'Mar 2025 – May 2025',
     'projects.hackathon.period': 'May 2025',
     'projects.hackathon.rank': '7th Place',
@@ -310,8 +330,8 @@ const translations = {
     'projects.chatbot.period': 'Apr 2025 – May 2025',
     'projects.puzzle.period': 'Mar 2024 – Jun 2024',
     'projects.lis.period': 'Nov 2024 – Jan 2025',
-    'projects.airflow.period': 'Feb 2026',
     'projects.personal': 'Personal Project',
+    'projects.category.dataEngineering': 'Data Engineering',
     'projects.category.webMl': 'Web Development & Machine Learning',
     'projects.category.aiNlp': 'AI & NLP',
     'projects.category.web': 'Web Development',
@@ -333,13 +353,17 @@ const translations = {
     'nav.certifications': 'Certifications',
     'nav.awards': 'Distinctions',
     'nav.contact': 'Contact',
+    'nav.language': 'Changer de langue',
+    'nav.toggleTheme': 'Changer le thème de couleur',
+    'nav.openMenu': 'Ouvrir le menu de navigation',
+    'nav.closeMenu': 'Fermer le menu de navigation',
 
     // Hero
     'hero.greeting': 'Bonjour, je suis',
     'hero.name': 'Othmane Abderrazik',
     'hero.title': 'Data Scientist',
-    'hero.description': 'Data Scientist chez The Adecco Group, je construis des solutions de données cloud et des expériences BI impactantes, avec une forte orientation Data Science, IA et ingénierie Full-Stack.',
-    'hero.specialization': 'Data Science, IA et ingénierie Full-Stack',
+    'hero.description': 'Je transforme les données en analyses et solutions utiles, de la data analytics et de la BI à l’ingénierie des données cloud. Je m’intéresse particulièrement à l’IA et à l’IA générative, et je développe des logiciels depuis plusieurs années.',
+    'hero.specialization': 'Data Science, analyse de données et IA',
     'hero.cta.projects': 'Voir mes projets',
     'hero.contact': 'Me contacter',
     'hero.viewWork': 'Découvrir mon travail',
@@ -347,7 +371,7 @@ const translations = {
 
     // About
     'about.title': 'À propos de moi',
-    'about.description': 'Data Scientist chez The Adecco Group, spécialisé en Data Science, IA, plateformes de données cloud et développement Full-Stack.',
+    'about.description': 'Data Scientist chez The Adecco Group à Lyon, je conçois des solutions data cloud et des expériences BI à fort impact. Mon travail couvre l’analyse, la science et l’ingénierie des données, avec un intérêt marqué pour l’IA et l’IA générative.',
 
     // Education
     'education.title': 'Formation académique',
@@ -413,27 +437,29 @@ const translations = {
     'experience.dofic.achievement2': 'Création de fonctionnalités mobiles multiplateformes avec React Native',
     'experience.dofic.achievement3': 'Gestion des tâches et des workflows avec Jira et GitLab',
     'experience.dofic.achievement4': 'Application de techniques de prompt engineering pour concevoir et optimiser des fonctionnalités basées sur l\'IA',
+
+    // Expérience professionnelle - Adecco
     'experience.adecco.title': 'Data Scientist — SDM Back Office BI',
     'experience.adecco.company': 'The Adecco Group',
     'experience.adecco.location': 'Lyon, France',
     'experience.adecco.period': 'Septembre 2026 – Aujourd’hui',
     'experience.adecco.type': 'Alternance',
-    'experience.adecco.description': 'Conception et maintenance de workflows de données cloud pour SDM Back Office BI, à l’intersection de la Data Science, de la BI et des plateformes de données modernes.',
-    'experience.adecco.achievement1': 'Conception et maintenance de workflows de données avec Microsoft Azure, Azure Databricks (Apache Spark, SQL et jobs automatisés) et Microsoft Fabric.',
-    'experience.adecco.achievement2': 'Réalisation d’Exploratory Data Analysis (EDA) et création de visualisations de données à fort impact pour soutenir les opérations BI et métier.',
+    'experience.adecco.description': 'Conception et maintenance de workflows de données cloud pour SDM Back Office BI, à l’intersection de la data science, de la BI et des plateformes de données modernes.',
+    'experience.adecco.achievement1': 'Conception et maintenance de workflows avec Microsoft Azure, Azure Databricks (Apache Spark, SQL et jobs automatisés) et Microsoft Fabric.',
+    'experience.adecco.achievement2': 'Réalisation d’analyses exploratoires des données (EDA) et création de visualisations à fort impact pour soutenir les opérations BI et métier.',
 
-
-    'experience.superprof.title': 'Tuteur en Informatique et Mathématiques',
+    // Expérience professionnelle - Superprof
+    'experience.superprof.title': 'Tuteur en informatique et mathématiques',
     'experience.superprof.company': 'Superprof',
     'experience.superprof.location': 'France · À distance',
-    'experience.superprof.period': 'Sept. 2025 – Aujourd’hui',
+    'experience.superprof.period': 'Septembre 2025 – Aujourd’hui',
     'experience.superprof.type': 'Freelance',
-    'experience.superprof.description': 'Accompagnement personnalisé en informatique, programmation Python et mathématiques avancées afin de renforcer les capacités de raisonnement et de résolution de problèmes des étudiants.',
-    'experience.superprof.achievement1': 'Cours particuliers en informatique, Python et mathématiques de niveau universitaire',
-    'experience.superprof.achievement2': 'Explication des boucles, de la portée des variables, des mutations de listes et des algorithmes de tri à travers des exemples pratiques',
-    'experience.superprof.achievement3': 'Accompagnement en statistiques, algèbre linéaire et relations de récurrence matricielles',
-    'experience.superprof.achievement4': 'Création d’exercices et de quiz personnalisés pour améliorer le débogage, les pratiques de programmation et la confiance académique',
-
+    'experience.superprof.description': 'J’accompagne les étudiants en informatique, programmation Python et mathématiques avancées grâce à des cours personnalisés qui renforcent leurs capacités d’analyse et de résolution de problèmes.',
+    'experience.superprof.achievement1': 'Cours particuliers personnalisés en informatique, Python et mathématiques de niveau universitaire.',
+    'experience.superprof.achievement2': 'Explication de la portée des variables, des mutations de listes, des boucles et des algorithmes de tri à travers des exemples pratiques.',
+    'experience.superprof.achievement3': 'Enseignement des statistiques, de l’algèbre linéaire et des récurrences matricielles avec une démarche structurée.',
+    'experience.superprof.achievement4': 'Création d’exercices et de quiz adaptés pour renforcer le débogage, les pratiques de programmation et la confiance académique.',
+    'experience.superprof.profile': 'Voir le profil Superprof',
         
     // Extracurricular Activities - JLM
     'experience.jlm.title': 'Responsable de la Cellule Action Sociale',
@@ -462,6 +488,10 @@ const translations = {
 
     // Projects
     'projects.title': 'Projets remarquables',
+    'projects.coderbuddy.title': 'Coder Buddy : assistant de code IA',
+    'projects.coderbuddy.description': "Assistant de code IA multi-agents construit avec LangGraph et Groq. Trois agents (Planner, Architect et Coder) collaborent pour transformer une demande en langage naturel en un projet complet et fonctionnel, écrit directement dans des fichiers.",
+    'projects.airflow.title': 'Pipeline ETL Météo avec Airflow',
+    'projects.airflow.description': "Pipeline ETL automatisé et orchestré avec Apache Airflow : extraction périodique des données météo de l'API Open-Meteo, transformation puis stockage dans PostgreSQL, avec une stack Dockerisée incluant Grafana pour la visualisation.",
     'projects.smartroute': 'SmartRoute - Planification de Transport Intelligente',
     'projects.smartroute.description': 'Application web d\'optimisation d\'itinéraires basée sur les conditions de trafic et météorologiques, intégrant des algorithmes de graphes et des modèles d\'apprentissage automatique.',
     'projects.hackathon': 'Assistant Administratif Intelligent (HackAI)',
@@ -474,9 +504,6 @@ const translations = {
     'projects.puzzle.description': 'Système intelligent de reconstitution automatique d\'images à partir de fragments désordonnés, utilisant des techniques de vision par ordinateur.',
     'projects.log_classification': 'LogPulse : Système de Classification Hybride',
     'projects.log_classification.description': 'Un moteur d\'analyse de logs multicouche combinant patterns Regex, embeddings BERT et raisonnement LLM (Groq). Doté d\'un pipeline d\'escalade intelligent basé sur la source pour une précision de 98% en monitoring et analytique.',
-    'projects.airflow.title': 'Pipeline ETL Météo avec Airflow',
-    'projects.airflow.description': "Pipeline ETL automatisé et orchestré avec Apache Airflow : extraction périodique des données météo de l'API Open-Meteo, transformation puis stockage dans PostgreSQL, avec une stack Dockerisée incluant Grafana pour la visualisation.",
-    'projects.category.dataEngineering': 'Data Engineering',
     
     // Compétences
     "skills.title": "Compétences Techniques",
@@ -484,6 +511,19 @@ const translations = {
     "skills.frameworks_libraries": "Frameworks & Bibliothèques",
     "skills.tools_platforms": "Outils & Plateformes",
     "skills.environments": "Environnements de Développement",
+    "skills.subtitle": "De la science des données et l'IA aux applications prêtes pour la production",
+    "skills.category.dataScience.title": "Data Science et analyse de données",
+    "skills.category.dataScience.description": "Analyse statistique, exploration des données et machine learning classique",
+    "skills.category.bigData.title": "Ingénierie des données et Big Data",
+    "skills.category.bigData.description": "Traitement distribué, orchestration et plateformes de données modernes",
+    "skills.category.deepLearning.title": "Machine Learning et IA générative",
+    "skills.category.deepLearning.description": "Deep learning, vision par ordinateur et applications basées sur les LLM",
+    "skills.category.fullStack.title": "Développement web et applicatif",
+    "skills.category.fullStack.description": "Interfaces frontend, API backend et bases de données relationnelles",
+    "skills.category.devopsCloud.title": "Cloud et DevOps",
+    "skills.category.devopsCloud.description": "Plateformes cloud, conteneurs, CI/CD et déploiement",
+    "skills.category.tools.title": "Outils et workflow de développement",
+    "skills.category.tools.description": "IDE, tests d’API, gestion de projet et documentation technique",
 
 
     // Certifications
@@ -566,11 +606,11 @@ const translations = {
     'contact.leetcode': 'LeetCode',
     'contact.hackerrank': 'HackerRank',
 
-    'hero.role.student': 'Data Scientist chez The Adecco Group',
-    'hero.role.developer': 'Spécialiste Data Science et IA',
-    'hero.role.enthusiast': 'Ingénieur Full-Stack',
-    'hero.role.solver': 'Praticien Cloud Data et BI',
-    'about.detail': 'Basé à Lyon, je travaille comme Data Scientist chez The Adecco Group, où je conçois des workflows de données cloud et des solutions BI actionnables. Mon parcours combine la Data Science et l’IA avec le développement Full-Stack, ce qui me permet de transformer l’exploration des données en applications fiables et centrées sur les utilisateurs.',
+    'hero.role.dataScientist': 'Data Scientist',
+    'hero.role.dataAnalyst': 'Data Analyst et Data Engineer',
+    'hero.role.aiGenai': 'Passionné par l’IA et l’IA générative',
+    'hero.role.fullStack': 'Développeur Full-Stack',
+    'about.detail': 'Basé à Lyon, je travaille comme Data Scientist chez The Adecco Group, où je conçois des workflows de données cloud et des solutions BI exploitables. Je pratique le développement logiciel depuis plusieurs années et je combine data science, IA et ingénierie Full-Stack pour transformer l’exploration des données en applications fiables et utiles.',
     'about.stat.projects': 'Projets',
     'about.stat.awards': 'Distinctions',
     'about.stat.certifications': 'Certifications',
@@ -580,7 +620,7 @@ const translations = {
     'about.highlight.fullstack.description': 'Créer des applications complètes avec des technologies modernes',
     'about.highlight.problem.title': 'Résolution de problèmes',
     'about.highlight.problem.description': 'Relever des défis complexes grâce à des approches innovantes',
-    'about.available': 'Actuellement Data Scientist chez The Adecco Group',
+    'about.available': 'Data Scientist chez The Adecco Group',
     'education.subtitle': 'Mon parcours en ingénierie informatique et développement logiciel',
     'projects.subtitle': 'Des solutions innovantes en IA, développement web et systèmes embarqués',
     'projects.loading': 'Chargement de l’aperçu…',
@@ -604,9 +644,8 @@ const translations = {
     'contact.yes': 'Oui',
     'contact.availableFor': 'Disponible pour :',
     'contact.fullTime': 'Opportunités à temps plein',
-    'contact.internship': 'Programmes de stage',
     'contact.freelance': 'Projets freelance',
-    'contact.collaboration': 'Opportunités de collaboration',
+    'contact.collaboration': 'Opportunités de collaboration dans toutes les langues',
     'contact.ready': 'Prêt à échanger ?',
     'contact.readyDescription': 'Envoyez-moi un e-mail et discutons de la manière dont nous pouvons collaborer sur des projets stimulants.',
     'contact.sendEmail': 'Envoyer un e-mail',
@@ -614,6 +653,8 @@ const translations = {
     'contact.locationValue': 'France',
     'notFound.message': 'Oups ! Page introuvable',
     'notFound.home': 'Retour à l’accueil',
+    'projects.coderbuddy.period': 'Avr 2026',
+    'projects.airflow.period': 'Fév 2026',
     'projects.smartroute.period': 'Mars 2025 – Mai 2025',
     'projects.hackathon.period': 'Mai 2025',
     'projects.hackathon.rank': '7ᵉ place',
@@ -622,8 +663,8 @@ const translations = {
     'projects.chatbot.period': 'Avr. 2025 – Mai 2025',
     'projects.puzzle.period': 'Mars 2024 – Juin 2024',
     'projects.lis.period': 'Nov. 2024 – Janv. 2025',
-    'projects.airflow.period': 'Fév 2026',
     'projects.personal': 'Projet personnel',
+    'projects.category.dataEngineering': 'Data Engineering',
     'projects.category.webMl': 'Développement web et Machine Learning',
     'projects.category.aiNlp': 'IA et NLP',
     'projects.category.web': 'Développement web',
@@ -645,13 +686,17 @@ const translations = {
     'nav.certifications': 'الشهادات',
     'nav.awards': 'الجوائز',
     'nav.contact': 'التواصل',
+    'nav.language': 'تغيير اللغة',
+    'nav.toggleTheme': 'تبديل السمة اللونية',
+    'nav.openMenu': 'فتح قائمة التنقل',
+    'nav.closeMenu': 'إغلاق قائمة التنقل',
 
     // Hero
     'hero.greeting': 'مرحباً، أنا',
     'hero.name': 'عثمان عبد الرازق',
-    'hero.title': 'Data Scientist',
-    'hero.description': 'أعمل Data Scientist في The Adecco Group، وأبني حلول بيانات سحابية وتجارب BI مؤثرة مع تركيز قوي على علوم البيانات والذكاء الاصطناعي وهندسة Full-Stack.',
-    'hero.specialization': 'علوم البيانات والذكاء الاصطناعي وهندسة Full-Stack',
+    'hero.title': 'عالم بيانات',
+    'hero.description': 'أحوّل البيانات إلى تحليلات وحلول مفيدة، من تحليل البيانات وذكاء الأعمال إلى هندسة البيانات السحابية. أهتم بشكل خاص بالذكاء الاصطناعي والذكاء الاصطناعي التوليدي، وأمارس تطوير البرمجيات منذ سنوات.',
+    'hero.specialization': 'علوم البيانات وتحليلها والذكاء الاصطناعي',
     'hero.cta.projects': 'استعرض مشاريعي',
     'hero.contact': 'تواصل معي',
     'hero.viewWork': 'اكتشف أعمالي',
@@ -659,7 +704,7 @@ const translations = {
 
     // About
     'about.title': 'نبذة عني',
-    'about.description': 'Data Scientist في The Adecco Group، متخصص في علوم البيانات والذكاء الاصطناعي ومنصات البيانات السحابية وتطوير Full-Stack.',
+    'about.description': 'أعمل عالم بيانات في The Adecco Group بمدينة ليون، حيث أصمم حلول بيانات سحابية وتجارب مؤثرة في ذكاء الأعمال. يشمل عملي تحليل البيانات وعلومها وهندستها، مع اهتمام خاص بالذكاء الاصطناعي والذكاء الاصطناعي التوليدي.',
 
     // Education
     'education.title': 'المسار الأكاديمي',
@@ -725,27 +770,29 @@ const translations = {
     'experience.dofic.achievement2': 'بناء ميزات متعددة المنصات للهاتف باستخدام React Native',
     'experience.dofic.achievement3': 'إدارة المهام وسير العمل باستخدام Jira و GitLab',
     'experience.dofic.achievement4': 'تطبيق تقنيات هندسة الأوامر لتصميم وتحسين ميزات مدعومة بالذكاء الاصطناعي',
-    'experience.adecco.title': 'Data Scientist — SDM Back Office BI',
+
+    // الخبرة المهنية - Adecco
+    'experience.adecco.title': 'عالم بيانات - SDM Back Office BI',
     'experience.adecco.company': 'The Adecco Group',
     'experience.adecco.location': 'ليون، فرنسا',
     'experience.adecco.period': 'سبتمبر 2026 – حتى الآن',
-    'experience.adecco.type': 'برنامج التناوب',
-    'experience.adecco.description': 'تصميم وصيانة مسارات عمل البيانات السحابية لفريق SDM Back Office BI، مع الجمع بين علوم البيانات وBI وممارسات منصات البيانات الحديثة.',
-    'experience.adecco.achievement1': 'تصميم وصيانة مسارات عمل البيانات باستخدام Microsoft Azure وAzure Databricks ‏(Apache Spark وSQL والمهام المؤتمتة) وMicrosoft Fabric.',
-    'experience.adecco.achievement2': 'إجراء Exploratory Data Analysis ‏(EDA) وبناء تصورات بيانات مؤثرة لدعم عمليات BI والأعمال.',
+    'experience.adecco.type': 'برنامج دراسة وعمل',
+    'experience.adecco.description': 'تصميم وصيانة تدفقات بيانات سحابية لمشروع SDM Back Office BI، مع الجمع بين علوم البيانات وذكاء الأعمال ومنصات البيانات الحديثة.',
+    'experience.adecco.achievement1': 'تصميم وصيانة تدفقات البيانات باستخدام Microsoft Azure وAzure Databricks (Apache Spark وSQL والمهام المؤتمتة) وMicrosoft Fabric.',
+    'experience.adecco.achievement2': 'إجراء التحليل الاستكشافي للبيانات وإنشاء تصورات مؤثرة لدعم ذكاء الأعمال والعمليات.',
 
-
+    // الخبرة المهنية - Superprof
     'experience.superprof.title': 'مدرّس علوم الحاسوب والرياضيات',
     'experience.superprof.company': 'Superprof',
     'experience.superprof.location': 'فرنسا · عن بُعد',
     'experience.superprof.period': 'سبتمبر 2025 – حتى الآن',
     'experience.superprof.type': 'عمل حر',
-    'experience.superprof.description': 'تقديم دروس فردية مخصصة في علوم الحاسوب وبرمجة Python والرياضيات المتقدمة، مع مساعدة الطلاب على تطوير مهارات التحليل وحل المشكلات.',
-    'experience.superprof.achievement1': 'تقديم دروس في علوم الحاسوب وPython والرياضيات الجامعية',
-    'experience.superprof.achievement2': 'شرح الحلقات البرمجية ونطاق المتغيرات وتعديلات القوائم وخوارزميات الترتيب بأمثلة عملية',
-    'experience.superprof.achievement3': 'شرح الإحصاء والجبر الخطي والعلاقات التكرارية المعتمدة على المصفوفات',
-    'experience.superprof.achievement4': 'إعداد تمارين واختبارات مخصصة لتحسين تصحيح الأخطاء وممارسات البرمجة والثقة الأكاديمية',
-
+    'experience.superprof.description': 'أقدم دروساً مخصصة في علوم الحاسوب وبرمجة Python والرياضيات المتقدمة، لمساعدة الطلاب على تطوير مهارات التحليل وحل المشكلات.',
+    'experience.superprof.achievement1': 'تقديم دروس مخصصة في علوم الحاسوب وPython والرياضيات الجامعية.',
+    'experience.superprof.achievement2': 'شرح مفاهيم البرمجة ونطاق المتغيرات وتعديلات القوائم والحلقات وخوارزميات الترتيب باستخدام أمثلة عملية.',
+    'experience.superprof.achievement3': 'تدريس الإحصاء والجبر الخطي والعلاقات التكرارية القائمة على المصفوفات بأسلوب منظم لحل المسائل.',
+    'experience.superprof.achievement4': 'إعداد تمارين واختبارات مخصصة لتعزيز مهارات تصحيح الأخطاء وممارسات البرمجة والثقة الأكاديمية.',
+    'experience.superprof.profile': 'عرض الملف الشخصي على Superprof',
         
     // Extracurricular Activities - JLM
     'experience.jlm.title': 'مسؤول خلية العمل الاجتماعي',
@@ -774,6 +821,10 @@ const translations = {
 
     // Projects
     'projects.title': 'مشاريع مميزة',
+    'projects.coderbuddy.title': 'Coder Buddy: مساعد برمجة بالذكاء الاصطناعي',
+    'projects.coderbuddy.description': 'مساعد برمجة ذكي متعدد الوكلاء مبني باستخدام LangGraph وGroq. يتعاون ثلاثة وكلاء (Planner وArchitect وCoder) لتحويل طلب بلغة طبيعية إلى مشروع كامل وعملي يُكتب مباشرة في ملفات.',
+    'projects.airflow.title': 'خط معالجة بيانات الطقس (ETL) باستخدام Airflow',
+    'projects.airflow.description': 'خط معالجة بيانات ETL آلي تتم إدارته بواسطة Apache Airflow، يستخرج بيانات الطقس دورياً من واجهة Open-Meteo API، ثم يحوّلها ويخزّنها في PostgreSQL، مع بيئة عمل مُحاوَية باستخدام Docker وتشمل Grafana لعرض البيانات.',
     'projects.smartroute': 'SmartRoute - تخطيط النقل الذكي',
     'projects.smartroute.description': 'تطبيق ويب لتحسين المسارات بناءً على ظروف المرور والطقس، يدمج خوارزميات الرسوم البيانية ونماذج التعلم الآلي.',
     'projects.hackathon': 'مساعد إداري ذكي (HackAI)',
@@ -786,10 +837,6 @@ const translations = {
     'projects.puzzle.description': 'نظام ذكي لإعادة تركيب الصور تلقائياً من قطع مبعثرة، باستخدام تقنيات الرؤية الحاسوبية.',
     'projects.log_classification': 'LogPulse: نظام تصنيف السجلات الهجين',
     'projects.log_classification.description': 'محرك تحليل سجلات متعدد الطبقات يجمع بين الأنماط المنتظمة (Regex)، وتقنيات BERT، ونماذج اللغة الكبيرة (Groq). يتميز بمسار تصعيد ذكي يعتمد على مصدر البيانات لضمان دقة عالية في المراقبة والتحليل.',
-    'projects.airflow.title': 'خط معالجة بيانات الطقس (ETL) باستخدام Airflow',
-    'projects.airflow.description': 'خط معالجة بيانات ETL آلي تتم إدارته بواسطة Apache Airflow، يستخرج بيانات الطقس دورياً من واجهة Open-Meteo API، ثم يحوّلها ويخزّنها في PostgreSQL، مع بيئة عمل مُحاوَية باستخدام Docker وتشمل Grafana لعرض البيانات.',
-    'projects.airflow.period': 'فبراير 2026',
-    'projects.category.dataEngineering': 'هندسة البيانات',
     
     // المهارات
     "skills.title": "المهارات التقنية",
@@ -797,6 +844,19 @@ const translations = {
     "skills.frameworks_libraries": "الأطر والمكتبات",
     "skills.tools_platforms": "الأدوات والمنصات",
     "skills.environments": "بيئات التطوير",
+    "skills.subtitle": "من علوم البيانات والذكاء الاصطناعي إلى تطبيقات جاهزة للإنتاج",
+    "skills.category.dataScience.title": "علوم البيانات والتحليلات",
+    "skills.category.dataScience.description": "التحليل الإحصائي واستكشاف البيانات والتعلم الآلي التقليدي",
+    "skills.category.bigData.title": "هندسة البيانات والبيانات الضخمة",
+    "skills.category.bigData.description": "المعالجة الموزعة وتنسيق تدفقات العمل ومنصات البيانات الحديثة",
+    "skills.category.deepLearning.title": "التعلم الآلي والذكاء الاصطناعي التوليدي",
+    "skills.category.deepLearning.description": "التعلم العميق والرؤية الحاسوبية وتطبيقات النماذج اللغوية الكبيرة",
+    "skills.category.fullStack.title": "تطوير الويب والتطبيقات",
+    "skills.category.fullStack.description": "واجهات المستخدم وواجهات API الخلفية وقواعد البيانات العلائقية",
+    "skills.category.devopsCloud.title": "الحوسبة السحابية وDevOps",
+    "skills.category.devopsCloud.description": "المنصات السحابية والحاويات وCI/CD والنشر",
+    "skills.category.tools.title": "أدوات التطوير وسير العمل",
+    "skills.category.tools.description": "بيئات التطوير واختبار API وإدارة المشاريع والتوثيق التقني",
 
 
     // Certifications
@@ -879,11 +939,11 @@ const translations = {
     'contact.leetcode': 'ليت كود',
     'contact.hackerrank': 'هاكر رانك',
 
-    'hero.role.student': 'Data Scientist في The Adecco Group',
-    'hero.role.developer': 'متخصص في علوم البيانات والذكاء الاصطناعي',
-    'hero.role.enthusiast': 'مهندس Full-Stack',
-    'hero.role.solver': 'ممارس Cloud Data وBI',
-    'about.detail': 'أعمل من ليون كـ Data Scientist في The Adecco Group، حيث أصمم مسارات عمل البيانات السحابية وحلول BI قابلة للتنفيذ. تجمع خلفيتي بين علوم البيانات والذكاء الاصطناعي وتطوير Full-Stack، ما يسمح لي بتحويل استكشاف البيانات إلى تطبيقات موثوقة ومركزة على المستخدم.',
+    'hero.role.dataScientist': 'عالم بيانات',
+    'hero.role.dataAnalyst': 'محلل بيانات ومهندس بيانات',
+    'hero.role.aiGenai': 'مهتم بالذكاء الاصطناعي والتوليدي',
+    'hero.role.fullStack': 'مطور Full-Stack',
+    'about.detail': 'أقيم في ليون وأعمل عالم بيانات في The Adecco Group، حيث أصمم تدفقات بيانات سحابية وحلولاً عملية لذكاء الأعمال. أمارس تطوير البرمجيات منذ سنوات، وأجمع بين علوم البيانات والذكاء الاصطناعي وهندسة Full-Stack لتحويل استكشاف البيانات إلى تطبيقات موثوقة ومفيدة للمستخدمين.',
     'about.stat.projects': 'المشاريع',
     'about.stat.awards': 'الجوائز',
     'about.stat.certifications': 'الشهادات',
@@ -893,7 +953,7 @@ const translations = {
     'about.highlight.fullstack.description': 'بناء تطبيقات متكاملة بتقنيات حديثة',
     'about.highlight.problem.title': 'حل المشكلات',
     'about.highlight.problem.description': 'مواجهة التحديات المعقدة بأساليب مبتكرة',
-    'about.available': 'أعمل حالياً Data Scientist في The Adecco Group',
+    'about.available': 'عالم بيانات في The Adecco Group',
     'education.subtitle': 'مسيرتي التعليمية في هندسة الحاسوب وتطوير البرمجيات',
     'projects.subtitle': 'حلول مبتكرة في الذكاء الاصطناعي وتطوير الويب والأنظمة المضمنة',
     'projects.loading': 'جارٍ تحميل المعاينة…',
@@ -917,9 +977,8 @@ const translations = {
     'contact.yes': 'نعم',
     'contact.availableFor': 'متاح من أجل:',
     'contact.fullTime': 'فرص عمل بدوام كامل',
-    'contact.internship': 'برامج تدريب',
     'contact.freelance': 'مشاريع مستقلة',
-    'contact.collaboration': 'فرص تعاون',
+    'contact.collaboration': 'فرص تعاون بجميع اللغات',
     'contact.ready': 'هل أنت مستعد للتواصل؟',
     'contact.readyDescription': 'أرسل لي بريداً إلكترونياً ولنناقش كيف يمكننا العمل معاً على مشاريع مميزة.',
     'contact.sendEmail': 'إرسال بريد إلكتروني',
@@ -927,6 +986,8 @@ const translations = {
     'contact.locationValue': 'فرنسا',
     'notFound.message': 'عذراً! الصفحة غير موجودة',
     'notFound.home': 'العودة إلى الرئيسية',
+    'projects.coderbuddy.period': 'أبريل 2026',
+    'projects.airflow.period': 'فبراير 2026',
     'projects.smartroute.period': 'مارس 2025 – مايو 2025',
     'projects.hackathon.period': 'مايو 2025',
     'projects.hackathon.rank': 'المركز السابع',
@@ -936,6 +997,7 @@ const translations = {
     'projects.puzzle.period': 'مارس 2024 – يونيو 2024',
     'projects.lis.period': 'نوفمبر 2024 – يناير 2025',
     'projects.personal': 'مشروع شخصي',
+    'projects.category.dataEngineering': 'هندسة البيانات',
     'projects.category.webMl': 'تطوير الويب وMachine Learning',
     'projects.category.aiNlp': 'الذكاء الاصطناعي وNLP',
     'projects.category.web': 'تطوير الويب',
@@ -949,14 +1011,9 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>('en')
 
-  // sync document direction and html lang for RTL support
-  useEffect(() => {
-    try {
-      document.body.dir = language === 'ar' ? 'rtl' : 'ltr'
-      document.documentElement.lang = language
-    } catch (e) {
-      // noop for non-browser environments
-    }
+  useLayoutEffect(() => {
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.lang = language
   }, [language])
 
   const t = (key: string): string => {
