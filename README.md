@@ -1,197 +1,78 @@
-# 🚀 Othmane Abderrazik - AI, ML & Generative AI Portfolio
+# Othmane Abderrazik — Portfolio
 
-A modern, responsive portfolio website showcasing my journey as an AI, Machine Learning and Generative AI practitioner and enthusiast. Built with modern web technologies, the site features smooth animations, multi-language (including RTL) support, and an elegant dark/light theme system.
+Personal portfolio of Othmane Abderrazik, a Data Scientist at The Adecco Group in Lyon. It presents work across data science, analytics, data engineering, AI and generative AI, alongside a long-standing practice in software development.
 
-## ✨ Features
+[Live portfolio](https://othmane-portfolio.app) · [GitHub profile](https://github.com/OthmaneAbder2303) · [LinkedIn](https://www.linkedin.com/in/oa23/)
 
-### 🎨 **Modern Design**
-- **Responsive Design** - Optimized for all devices and screen sizes
-- **Dark/Light Theme** - Toggle between themes with smooth transitions
-- **Glassmorphism Effects** - Modern backdrop blur and transparency effects
-- **Gradient Animations** - Eye-catching color transitions and hover effects
+## Highlights
 
-### 🌍 **Multi-Language Support**
-- **English** 🇺🇸
-- **French** 🇫🇷  
-- **Arabic** 🇸🇦
-- Dynamic content switching with React Context
+- Responsive portfolio with project, experience, education, skills, awards, and certification sections.
+- English, French, and Arabic content, including right-to-left layout support.
+- Light and dark themes.
+- Project cards with technology details, institution branding, and expanded details.
+- Accessible navigation and dialogs, with reduced-motion support.
 
-### 🎭 **Interactive Animations**
-- **Smooth Scrolling** - Navigate between sections seamlessly
-- **Animated Navigation** - Creative hover effects with sparkles and sliding elements
-- **Loading Animations** - Staggered entrance effects for better UX
-- **Micro-interactions** - Subtle feedback on user interactions
+## Technology
 
-### 📱 **Mobile-First Approach**
-- Fully responsive across all breakpoints
-- Touch-friendly navigation and interactions
-- Optimized mobile menu with slide animations
+- **Application:** React 18, TypeScript, Vite
+- **UI and styling:** Tailwind CSS, shadcn/ui, Radix UI, Lucide
+- **Routing and animation:** React Router, Framer Motion
 
-## 🛠️ Tech Stack
+## Run locally
 
-### **Frontend Framework**
-- **React 18** with TypeScript for type safety
-- **Vite** for lightning-fast development and builds
+### Requirements
 
-### **Styling & UI**
-- **Tailwind CSS** for utility-first styling
-- **Shadcn/ui** for accessible component library
-- **Lucide React** for beautiful, consistent icons
+- Node.js `^20.19.0` or `>=22.12.0`
+- npm
 
-### **Development Tools**
-- **TypeScript** for enhanced developer experience
-- **ESLint** for code quality
-- **PostCSS** for advanced CSS processing
+### Setup
 
-### **Deployment**
-- **Vercel** for seamless deployment and hosting
-- **GitHub** for version control and CI/CD
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/OthmaneAbder2303/oa-portfolio.git
-   cd oa-portfolio
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Build for production**
-   ```bash
-   npm run build
-   ```
-
-## 📂 Project Structure
-
+```bash
+git clone https://github.com/OthmaneAbder2303/oa-portfolio.git
+cd oa-portfolio
+npm install
+npm run dev
 ```
+
+Vite prints the local development URL after the server starts.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit -p tsconfig.app.json` | Check application types |
+
+## Project structure
+
+```text
 src/
-├── components/           # Reusable UI components
-│   ├── ui/              # Base UI components (shadcn/ui)
-│   └── portfolio/       # Portfolio-specific components
-├── contexts/            # React Context providers
-│   └── LanguageContext.tsx
-├── assets/              # Static assets (images, icons)
-├── styles/              # Global CSS styles
-└── types/               # TypeScript type definitions
+├── assets/                 Images, logos, and project artwork
+├── components/
+│   ├── portfolio/          Portfolio sections
+│   └── ui/                 Reusable UI components
+├── contexts/               Language context and translations
+├── pages/                  Route-level views
+├── App.tsx                 Application shell and routes
+├── index.css               Global styles and theme tokens
+└── main.tsx                Application entry point
 ```
 
-## 🌟 Key Sections
+## Updating content
 
-### **Hero Section**
-- Dynamic greeting with typing animation
-- Professional headshot with hover effects
-- Quick stats showcase with animated counters
+- Edit portfolio copy and English, French, and Arabic translations in `src/contexts/LanguageContext.tsx`.
+- Update project and skill data in `src/components/portfolio/Projects.tsx` and `src/components/portfolio/Skills.tsx`.
+- Add images and logos under `src/assets/`.
 
-### **About Me**
-- Personal story and passion for AI/ML
-- Interactive skill visualization
-- Professional experience timeline
+## Production
 
-### **Education & Experience**
-- Academic achievements with visual timeline
-- Professional experience with detailed descriptions
-- Certification showcase with platform logos
+Run `npm run build` and deploy the generated `dist/` directory to a static hosting provider. Use `npm run preview` to check the production build locally.
 
-### **Projects Portfolio**
-- Featured projects with live demos
-- Technology stack badges
-- GitHub integration with repository links
+## Contact
 
-### **Skills & Technologies**
-- Interactive skill bars with animations
-- Technology logos with hover effects
-- Proficiency level indicators
-
-### **Contact Section**
-- Professional contact information
-- Social media integration (LinkedIn, GitHub, LeetCode)
-- Contact form with validation
-
-## 🎨 Customization
-
-### **Colors & Themes**
-The project uses CSS custom properties for theming. Modify the color scheme in:
-- `src/styles/globals.css` - Theme color definitions
-- `tailwind.config.js` - Tailwind color extensions
-
-### **Content Management**
-- **Personal Information**: Update in component files
-- **Projects**: Add/modify in the projects data structure
-- **Translations**: Update language files in the context
-
-### **Animations**
-Custom animations are defined in CSS and can be modified:
-- Keyframe animations in `globals.css`
-- Tailwind animation utilities
-- Framer Motion (if integrated)
-
-## 📱 Responsive Breakpoints
-
-- **Mobile**: < 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: 1024px+
-- **Large Desktop**: 1280px+
-
-## 🔧 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-- `npm run type-check` - Run TypeScript checks
-
-## 🚀 Deployment
-
-### **Vercel (Recommended)**
-```bash
-npm install -g vercel
-vercel
-```
-
-### **Manual Build**
-```bash
-npm run build
-# Deploy the 'dist' folder to your hosting provider
-```
-
-## 🌐 Live Demo
-
-🔗 **Portfolio**: [oa-portfolio.vercel.app](https://oa-portfolio.vercel.app)
-
-## 📞 Connect With Me
-
-- **LinkedIn**: [linkedin.com/in/othmane-abderrazik](https://linkedin.com/in/othmane-abderrazik)
-- **GitHub**: [github.com/othmane232004](https://github.com/othmane232004)  
-- **LeetCode**: [leetcode.com/u/othmane232004](https://leetcode.com/u/othmane232004)
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🙏 Acknowledgments
-
-- **Shadcn/ui** for the beautiful component library
-- **Lucide** for the comprehensive icon set
-- **Vercel** for seamless deployment experience
-- **React & Vite** communities for excellent documentation
-
----
-
-**Built with ❤️ by Othmane Abderrazik | AI & ML Enthusiast**
-
-*Always hyped to explore the latest tech buzz! 🚀*
+- **GitHub:** [OthmaneAbder2303](https://github.com/OthmaneAbder2303)
+- **LinkedIn:** [oa23](https://www.linkedin.com/in/oa23/)
+- **LeetCode:** [othmane232004](https://leetcode.com/u/othmane232004/)
