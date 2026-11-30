@@ -160,9 +160,14 @@ const translations = {
     'projects.lis.description': 'Laboratory management system with wireless communication via ESP32 and real-time data synchronization.',
     'projects.puzzle': 'AI-Powered Image Puzzle Solver',
     'projects.puzzle.description': 'Intelligent system for automatically reconstructing images from unordered fragments using computer vision techniques.',
+    'projects.log.title': 'LogPulse: Hybrid Log Analytics',
     'projects.log_classification': 'LogPulse: Hybrid Intelligence Classification',
     'projects.log_classification.description': 'A multi-layered log analysis engine combining Regex patterns, BERT embeddings, and Groq-powered LLMs. Features a source-aware escalation pipeline designed for high-precision monitoring and real-time system analytics.',
-    
+    'projects.banking.title': 'E-Banking Management System',
+    'projects.banking.description': 'A web-based banking platform for managing customers, accounts, and financial transactions with secure authentication.',
+    'projects.airflow.title': 'Airflow Weather ETL Pipeline',
+    'projects.airflow.description': 'Automated ETL pipeline orchestrated with Apache Airflow that periodically extracts weather data from the Open-Meteo API, transforms it and stores it in PostgreSQL, with a Dockerized stack including Grafana for visualization.',
+    'projects.category.dataEngineering': 'Data Engineering',
     // Skills
     "skills.title": "Technical Skills",
     "skills.languages": "Programming Languages",
@@ -277,9 +282,7 @@ const translations = {
     'projects.cta.title': 'Interested in my work?',
     'projects.cta.description': 'Check out my GitHub for more projects and contributions',
     'projects.cta.button': 'View GitHub Profile',
-    'projects.banking.title': 'E-Banking Management System',
-    'projects.banking.description': 'A web-based banking platform for managing customers, accounts, and financial transactions with secure authentication.',
-    'projects.log.title': 'LogPulse: Hybrid Log Analytics',
+
     'contact.connect': "Let's Connect",
     'contact.findOnline': 'Find Me Online',
     'contact.responseTime': 'Response Time',
@@ -307,6 +310,7 @@ const translations = {
     'projects.chatbot.period': 'Apr 2025 – May 2025',
     'projects.puzzle.period': 'Mar 2024 – Jun 2024',
     'projects.lis.period': 'Nov 2024 – Jan 2025',
+    'projects.airflow.period': 'Feb 2026',
     'projects.personal': 'Personal Project',
     'projects.category.webMl': 'Web Development & Machine Learning',
     'projects.category.aiNlp': 'AI & NLP',
@@ -470,6 +474,9 @@ const translations = {
     'projects.puzzle.description': 'Système intelligent de reconstitution automatique d\'images à partir de fragments désordonnés, utilisant des techniques de vision par ordinateur.',
     'projects.log_classification': 'LogPulse : Système de Classification Hybride',
     'projects.log_classification.description': 'Un moteur d\'analyse de logs multicouche combinant patterns Regex, embeddings BERT et raisonnement LLM (Groq). Doté d\'un pipeline d\'escalade intelligent basé sur la source pour une précision de 98% en monitoring et analytique.',
+    'projects.airflow.title': 'Pipeline ETL Météo avec Airflow',
+    'projects.airflow.description': "Pipeline ETL automatisé et orchestré avec Apache Airflow : extraction périodique des données météo de l'API Open-Meteo, transformation puis stockage dans PostgreSQL, avec une stack Dockerisée incluant Grafana pour la visualisation.",
+    'projects.category.dataEngineering': 'Data Engineering',
     
     // Compétences
     "skills.title": "Compétences Techniques",
@@ -615,6 +622,7 @@ const translations = {
     'projects.chatbot.period': 'Avr. 2025 – Mai 2025',
     'projects.puzzle.period': 'Mars 2024 – Juin 2024',
     'projects.lis.period': 'Nov. 2024 – Janv. 2025',
+    'projects.airflow.period': 'Fév 2026',
     'projects.personal': 'Projet personnel',
     'projects.category.webMl': 'Développement web et Machine Learning',
     'projects.category.aiNlp': 'IA et NLP',
@@ -778,6 +786,10 @@ const translations = {
     'projects.puzzle.description': 'نظام ذكي لإعادة تركيب الصور تلقائياً من قطع مبعثرة، باستخدام تقنيات الرؤية الحاسوبية.',
     'projects.log_classification': 'LogPulse: نظام تصنيف السجلات الهجين',
     'projects.log_classification.description': 'محرك تحليل سجلات متعدد الطبقات يجمع بين الأنماط المنتظمة (Regex)، وتقنيات BERT، ونماذج اللغة الكبيرة (Groq). يتميز بمسار تصعيد ذكي يعتمد على مصدر البيانات لضمان دقة عالية في المراقبة والتحليل.',
+    'projects.airflow.title': 'خط معالجة بيانات الطقس (ETL) باستخدام Airflow',
+    'projects.airflow.description': 'خط معالجة بيانات ETL آلي تتم إدارته بواسطة Apache Airflow، يستخرج بيانات الطقس دورياً من واجهة Open-Meteo API، ثم يحوّلها ويخزّنها في PostgreSQL، مع بيئة عمل مُحاوَية باستخدام Docker وتشمل Grafana لعرض البيانات.',
+    'projects.airflow.period': 'فبراير 2026',
+    'projects.category.dataEngineering': 'هندسة البيانات',
     
     // المهارات
     "skills.title": "المهارات التقنية",

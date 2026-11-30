@@ -11,6 +11,7 @@ import chatbotDiagram from '@/assets/projects/chatfood-business.png'
 import lisDiagram from '@/assets/projects/medfile.jpg'
 import puzzleDiagram from '@/assets/projects/puzzle-game.png'
 import logClassificationDiagram from '@/assets/projects/log_class-docker.png'
+import airflowDiagram from '@/assets/projects/airflow-etl.png'
 
 const Projects = () => {
   const { t } = useLanguage()
@@ -20,6 +21,32 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
+      title: t('projects.airflow.title'),
+      description: t('projects.airflow.description'),
+      period: t('projects.airflow.period'),
+      institution: t('projects.personal'),
+      technologies: ['Apache Airflow', 'Python', 'PostgreSQL', 'Docker', 'Grafana', 'Astro CLI', 'Open-Meteo API', 'ETL', 'Pytest'],
+      category: t('projects.category.dataEngineering'),
+      featured: true,
+      githubUrl: 'https://github.com/OthmaneAbder2303/MLOPS-Production-Toolkit/tree/main/airflow-etl-pipeline',
+      demoUrl: '#',
+      imageSrc: airflowDiagram,
+      theme: 'airflow-etl',
+      brandColors: {
+        primary: '#017CEE',
+        background: 'linear-gradient(135deg, rgba(1, 124, 238, 0.05) 0%, rgba(1, 124, 238, 0.02) 100%)',
+        accent: 'rgba(1, 124, 238, 0.1)',
+        border: 'rgba(1, 124, 238, 0.2)'
+      },
+      achievements: [
+        'Built an automated ETL pipeline with Apache Airflow 3 (TaskFlow API) that extracts live weather data from the Open-Meteo API, transforms it and loads it into PostgreSQL.',
+        'Configured Airflow Connections and Hooks (HttpHook, PostgresHook) to keep credentials and endpoints out of the DAG code.',
+        'Scheduled recurring runs every 5 minutes with retry handling, building a continuously growing time-series dataset.',
+        'Containerized the stack with Docker (Astro Runtime, PostgreSQL 17, Grafana) and added pytest DAG integrity tests.'
+      ]
+    },
+    {
+      id: 2,
       title: t('projects.smartroute'),
       description: t('projects.smartroute.description'),
       period: t('projects.smartroute.period'),
@@ -45,7 +72,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 2,
+      id: 3,
       title: t('projects.hackathon'),
       description: t('projects.hackathon.description'),
       period: t('projects.hackathon.period'),
@@ -72,7 +99,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 3,
+      id: 4,
       title: t('projects.banking.title'),
       description: t('projects.banking.description'),
       period: t('projects.banking.period'),
@@ -97,7 +124,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 4,
+      id: 5,
       title: t('projects.log.title'),
       description: t('projects.log_classification.description'),
       period: t('projects.log.period'),
@@ -124,7 +151,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 5,
+      id: 6,
       title: t('projects.chatbot'),
       description: t('projects.chatbot.description'),
       period: t('projects.chatbot.period'),
@@ -149,7 +176,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 6,
+      id: 7,
       title: t('projects.puzzle'),
       description: t('projects.puzzle.description'),
       period: t('projects.puzzle.period'),
@@ -174,7 +201,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 7,
+      id: 8,
       title: t('projects.lis'),
       description: t('projects.lis.description'),
       period: t('projects.lis.period'),
