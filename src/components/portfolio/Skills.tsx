@@ -2,6 +2,7 @@ import { Brain, Layers, Cloud, Wrench, Sparkles, Database } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useRef, useEffect, useMemo, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import aivenLogo from '@/assets/logos/tech/aiven.png'
 import chromadbLogo from '@/assets/logos/tech/chromadb.png'
 import fabricLogo from '@/assets/logos/tech/fabric.png'
 
@@ -59,9 +60,10 @@ const Skills = () => {
       skills: [
         { name: 'Databricks', logo: 'https://cdn.simpleicons.org/databricks/FF3621' },
         { name: 'Apache Spark', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachespark/apachespark-original.svg' },
+        { name: 'Hadoop', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hadoop/hadoop-original.svg' },
         { name: 'Microsoft Fabric', logo: fabricLogo },
         { name: 'Airflow', logo: 'https://upload.wikimedia.org/wikipedia/commons/d/de/AirflowLogo.png' },
-        { name: 'Aiven', logo: 'https://cdn.worldvectorlogo.com/logos/aiven-1.svg' },
+        { name: 'Aiven', logo: aivenLogo },
       ],
     },
     {
@@ -108,7 +110,7 @@ const Skills = () => {
       skills: [
         { name: 'Linux',          logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg' },
         { name: 'Git',            logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
-        { name: 'GitHub',         logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg' },
+        { name: 'GitHub',         logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg', invertOnDark: true },
         { name: 'GitHub Actions', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg' },
         { name: 'Vercel',         logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg' },
         { name: 'Render',         logo: 'https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/render.svg' },
@@ -128,6 +130,7 @@ const Skills = () => {
         { name: 'Postman',        logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg' },
         { name: 'Jira',           logo: 'https://cdn.worldvectorlogo.com/logos/jira-1.svg' },
         { name: 'Notion',         logo: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png' },
+        { name: 'Microsoft Excel', logo: 'https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg' },
         { name: 'Overleaf/LaTeX', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/latex/latex-original.svg' },
       ],
     },
