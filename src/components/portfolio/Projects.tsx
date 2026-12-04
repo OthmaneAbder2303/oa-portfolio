@@ -1,4 +1,4 @@
-import { Github, Calendar, Award, Code, Eye, Image as ImageIcon } from 'lucide-react'
+import { Github, Calendar, Award, Code, Eye, ExternalLink, Image as ImageIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { useLanguage } from '@/contexts/LanguageContext'
@@ -14,11 +14,13 @@ import puzzleDiagram from '@/assets/projects/puzzle-game.png'
 import logClassificationDiagram from '@/assets/projects/log_class-docker.png'
 import airflowDiagram from '@/assets/projects/airflow-etl.png'
 import coderBuddyDiagram from '@/assets/projects/coder-buddy-agent-flow.svg'
+import vieAssociativePreview from '@/assets/projects/vie-associative-preview.png'
+import eilcoLogo from '@/assets/logos/universities/eilco.png'
 import ensaLogo from '@/assets/logos/universities/ensa.png'
 import um6pLogo from '@/assets/logos/universities/um6p.png'
 import um6p1337Logo from '@/assets/logos/universities/um6p&1337.png'
 
-type InstitutionKey = 'ensa' | 'um6p' | 'personal'
+type InstitutionKey = 'eilco' | 'ensa' | 'um6p' | 'personal'
 type ProjectBrandStyle = CSSProperties & {
   '--project-brand': string
   '--project-accent': string
@@ -51,6 +53,7 @@ const getProjectBrandStyle = (colors: {
 })
 
 const institutionLogos: Record<InstitutionKey, { src: string; name: string }[]> = {
+  eilco: [{ src: eilcoLogo, name: 'EILCO' }],
   ensa: [{ src: ensaLogo, name: 'ENSA Marrakech' }],
   um6p: [
     { src: um6pLogo, name: 'UM6P' },
@@ -152,6 +155,34 @@ const Projects = () => {
     },
     {
       id: 3,
+      title: t('projects.vieasso.title'),
+      description: t('projects.vieasso.description'),
+      period: t('projects.vieasso.period'),
+      institution: 'EILCO',
+      institutionKey: 'eilco' as const,
+      technologies: ['PHP 8', 'MySQL', 'PHP MVC', 'JavaScript', 'PHPUnit', 'PHPMailer'],
+      category: t('projects.category.web'),
+      featured: true,
+      githubUrl: 'https://github.com/YoussefSelk/Projet-Vie-Associative',
+      liveUrl: 'https://vieassociative.eilco-ulco.fr/',
+      imageSrc: vieAssociativePreview,
+      imageFit: 'cover' as const,
+      theme: 'vie-associative',
+      brandColors: {
+        primary: '#0789C8',
+        background: 'linear-gradient(135deg, rgba(7, 137, 200, 0.05) 0%, rgba(7, 137, 200, 0.02) 100%)',
+        accent: 'rgba(7, 137, 200, 0.1)',
+        border: 'rgba(7, 137, 200, 0.2)'
+      },
+      achievements: [
+        t('projects.vieasso.achievement1'),
+        t('projects.vieasso.achievement2'),
+        t('projects.vieasso.achievement3'),
+        t('projects.vieasso.achievement4')
+      ]
+    },
+    {
+      id: 4,
       title: t('projects.smartroute'),
       description: t('projects.smartroute.description'),
       period: t('projects.smartroute.period'),
@@ -177,7 +208,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 4,
+      id: 5,
       title: t('projects.hackathon'),
       description: t('projects.hackathon.description'),
       period: t('projects.hackathon.period'),
@@ -204,7 +235,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 5,
+      id: 6,
       title: t('projects.banking.title'),
       description: t('projects.banking.description'),
       period: t('projects.banking.period'),
@@ -230,7 +261,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 6,
+      id: 7,
       title: t('projects.log.title'),
       description: t('projects.log_classification.description'),
       period: t('projects.log.period'),
@@ -256,7 +287,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 7,
+      id: 8,
       title: t('projects.chatbot'),
       description: t('projects.chatbot.description'),
       period: t('projects.chatbot.period'),
@@ -282,7 +313,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 8,
+      id: 9,
       title: t('projects.puzzle'),
       description: t('projects.puzzle.description'),
       period: t('projects.puzzle.period'),
@@ -308,7 +339,7 @@ const Projects = () => {
       ]
     },
     {
-      id: 9,
+      id: 10,
       title: t('projects.lis'),
       description: t('projects.lis.description'),
       period: t('projects.lis.period'),
@@ -381,7 +412,7 @@ const Projects = () => {
                 <div className="relative z-10">
                   {/* Project Image Preview */}
                   {project.imageSrc && (
-                    <div className="mb-6 aspect-video rounded-lg overflow-hidden relative bg-muted/40">
+                    <div className="group/preview mb-6 aspect-video rounded-lg overflow-hidden relative bg-muted/40">
                       {!imageLoaded[project.id] && !imageError[project.id] && (
                         <div className="absolute inset-0 flex items-center justify-center bg-muted/40">
                           <div className="animate-pulse flex flex-col items-center gap-2">
@@ -419,6 +450,20 @@ const Projects = () => {
                           loading="lazy"
                         />
                       )}
+                      {'liveUrl' in project && project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title}: ${t('projects.viewLiveDemo')}`}
+                          className="absolute inset-0 z-10 flex items-end justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                        >
+                          <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-background/95 px-4 py-2 text-sm font-medium text-foreground opacity-0 shadow transition-opacity group-hover/preview:opacity-100 group-focus-within/preview:opacity-100">
+                            {t('projects.viewLiveDemo')}
+                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                        </a>
+                      )}
                     </div>
                   )}
 
@@ -440,10 +485,12 @@ const Projects = () => {
 
                   {/* Details */}
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 mb-4 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4" />
-                      <span>{project.period}</span>
-                    </div>
+                    {project.period && (
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4" />
+                        <span>{project.period}</span>
+                      </div>
+                    )}
                   </div>
 
                   {'achievement' in project && project.achievement && (
@@ -546,6 +593,14 @@ const Projects = () => {
                             <Button onClick={() => handleGithubClick(project.githubUrl)} className="flex-1 project-brand-filled-action">
                               <Github className="h-4 w-4 me-2" />
                               {t('projects.viewCode')}
+                            </Button>
+                          )}
+                          {'liveUrl' in project && project.liveUrl && (
+                            <Button asChild className="flex-1 project-brand-filled-action">
+                              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="h-4 w-4 me-2" />
+                                {t('projects.viewLiveDemo')}
+                              </a>
                             </Button>
                           )}
                         </div>
